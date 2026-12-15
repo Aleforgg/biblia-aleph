@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bíblia Aleph</title>
-<meta name="claude:search" content="Bíblia Aleph, aplicativo cristão em português para ler a Bíblia (Bíblia Livre, tradução Almeida revisada), fazer um devocional por dia e seguir planos de leitura bíblica. A pessoa navega por livros e capítulos, busca versículos, marca favoritos, escreve anotações e acompanha o progresso de planos como a Bíblia em um ano. Tem leitura em voz alta dos capítulos, como um audiobook da Bíblia. Visual elegante de luxo em preto, bege e dourado, com tipografia Garamond, parecido com apps de Bíblia e devocional diário.">
+<meta name="claude:search" content="Bíblia Aleph, aplicativo cristão em português para ler a Bíblia (Bíblia Livre, tradução Almeida revisada), fazer um devocional por dia e seguir planos de leitura bíblica. A pessoa navega por livros e capítulos, busca versículos, marca favoritos, escreve anotações e acompanha o progresso de planos como a Bíblia em um ano. Tem leitura em voz alta dos capítulos, como um audiobook da Bíblia. Tem como símbolo a letra hebraica Aleph em dourado. Visual elegante de luxo em preto, bege e dourado, com tipografia Garamond, parecido com apps de Bíblia e devocional diário.">
+<link rel="icon" type="image/svg+xml" href="aleph.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -29,7 +30,7 @@ button{cursor:pointer;border:0;background:none}
 header.top{background:var(--noir);color:var(--goldhi);position:sticky;top:0;z-index:20;border-bottom:1px solid #3a3020}
 header.top .wrap{display:flex;align-items:center;gap:16px;height:64px}
 .brand{display:flex;align-items:center;gap:10px;font:600 26px var(--serif);text-decoration:none;color:var(--goldhi);margin-right:auto}
-.brand svg{width:26px;height:26px}
+.brand svg{width:auto;height:30px}
 nav.tabs{display:flex;gap:2px}
 nav.tabs a{color:#bfae8a;text-decoration:none;padding:10px 14px;font-weight:400;display:flex;align-items:center;gap:8px;min-height:44px;border-bottom:1px solid transparent}
 nav.tabs a[aria-current=page]{color:var(--goldhi);border-bottom-color:var(--gold2)}
@@ -61,7 +62,7 @@ main{padding:28px 0 40px}
 .hero blockquote{margin:16px 0 12px;font:italic 400 clamp(21px,2.6vw,28px)/1.45 var(--read);color:#efe5d1}
 .hero cite{font-style:normal;color:var(--gold2);letter-spacing:.02em}
 .hero .art{display:flex;justify-content:center}
-.hero .art svg{width:min(320px,100%);height:auto}
+.hero .art svg{width:min(300px,100%);height:auto}
 .hero .btn.ghost{color:#efe5d1;border-color:#5a4c30}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .art{display:none}}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;margin-top:28px}
@@ -155,13 +156,14 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:20px 0;font-size
 .mini{position:fixed;right:16px;bottom:96px;z-index:35;display:none;align-items:center;gap:6px;background:var(--noir);color:var(--goldhi);border:1px solid var(--gold2);padding:4px 6px 4px 16px;box-shadow:0 8px 24px rgba(0,0,0,.35);font:600 18px var(--serif)}
 .mini.on{display:flex}.mini button{color:inherit;min-height:40px;min-width:40px;font:16px var(--sans)}
 @media(min-width:761px){.mini{bottom:24px}}
-h1,h2,h3,.pick,.brand,.mini,.devlist b,.item .ref,.day .d,.bookgrid button,.chgrid button{font-variant-numeric:lining-nums}
+h1,h2,h3,.readerhead .pick,.brand,.mini,.devlist b,.item .ref,.day .d,.bookgrid button,.chgrid button{font-variant-numeric:lining-nums}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="alg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ecd598"/><stop offset=".5" stop-color="#c9a75e"/><stop offset="1" stop-color="#9c7a35"/></linearGradient><g id="aleph"><path fill="url(#alg)" fill-rule="evenodd" d="M 690.500 36.981 C 660.323 41.959, 632.637 61.266, 602.774 98.158 C 588.396 115.921, 572.834 141.458, 567.507 156.033 C 545.637 215.868, 556.767 255.563, 612.072 314.991 C 644.877 350.241, 710.949 405.100, 733.250 415.604 C 735.353 416.595, 737 418.095, 737 419.019 C 737 421.049, 738.750 418.568, 670.009 514 C 659.906 528.025, 647.151 545.800, 641.664 553.500 C 629.789 570.163, 627.298 573, 624.537 573 C 622.259 573, 603.949 562.696, 592 554.690 C 520.827 507.002, 400.706 406.769, 329.960 336.035 C 257.172 263.260, 217.363 209.270, 194.630 152.500 C 186.621 132.500, 179.178 95.102, 176.420 61 C 175.076 44.374, 173.332 42.362, 161.247 43.486 C 135.575 45.873, 111.978 64.673, 85.292 104 C 62.360 137.794, 48.576 174.645, 42.276 219 C 39.593 237.886, 39.873 285.372, 42.830 313 C 52.091 399.523, 77.782 462.690, 124.933 514.875 C 145.428 537.557, 166.391 553.805, 186.250 562.401 C 193.586 565.576, 193.559 566.687, 185.934 575.363 C 180.303 581.771, 176.246 586.732, 156.180 611.750 C 123.296 652.748, 92.585 703.273, 76.643 742.603 C 53.553 799.568, 51.009 839.015, 66.022 907.256 C 67.844 915.538, 68.927 920.394, 73.989 943 C 76.782 955.473, 78.840 963.630, 87.991 998.500 C 89.723 1005.100, 92.938 1017.475, 95.136 1026 C 100.526 1046.906, 104.255 1061.234, 107.890 1075 C 109.560 1081.325, 111.141 1087.400, 111.404 1088.500 C 111.666 1089.600, 113.729 1098.150, 115.988 1107.500 C 118.247 1116.850, 121.003 1128.325, 122.112 1133 C 123.221 1137.675, 124.576 1143.217, 125.124 1145.315 C 125.671 1147.414, 126.975 1153.489, 128.021 1158.815 C 129.067 1164.142, 131.341 1175.250, 133.075 1183.500 C 136.021 1197.516, 136.222 1199.779, 136.140 1218 C 135.882 1275.626, 121.685 1295.889, 78 1300.982 C 61.196 1302.942, 62.038 1302.412, 54.430 1315.818 C 50.783 1322.243, 47.732 1328.850, 47.650 1330.500 L 47.500 1333.500 172.792 1333.754 L 298.083 1334.008 307.792 1330.109 C 313.131 1327.964, 322.450 1324.104, 328.500 1321.532 C 334.550 1318.959, 341.084 1316.268, 343.020 1315.552 C 378.768 1302.336, 409.908 1272.655, 420.713 1241.500 C 429.788 1215.332, 426.626 1174.889, 412.894 1141.500 C 411.763 1138.750, 410.314 1135.150, 409.674 1133.500 C 399.420 1107.069, 363.675 1051.725, 340.068 1025.732 C 337.455 1022.855, 324.558 1008.311, 311.408 993.413 C 298.259 978.515, 275.792 953.090, 261.482 936.913 C 221.724 891.967, 205.337 871.465, 188.743 845.907 C 155.663 794.957, 143.505 756.786, 147.841 717.500 C 152.409 676.124, 175.186 637.920, 213.792 606.882 C 226.813 596.414, 226.919 596.358, 230.316 598.157 C 234.505 600.375, 274.395 632.426, 311 662.987 C 388.243 727.475, 423.524 756.936, 444.239 774.250 C 468.971 794.921, 478.198 802.534, 541 854.089 C 559.425 869.214, 580.800 886.774, 588.500 893.111 C 596.200 899.448, 617.350 916.548, 635.500 931.112 C 724.633 1002.632, 741.464 1015.904, 784 1048.216 C 797.475 1058.452, 815.045 1072.643, 823.045 1079.752 C 882.285 1132.394, 919.796 1199.858, 933.828 1279 C 934.949 1285.325, 936.776 1295.900, 937.886 1302.500 C 938.997 1309.100, 940.419 1317.486, 941.045 1321.136 C 941.671 1324.786, 943.036 1329.174, 944.077 1330.886 L 945.971 1334 956.735 1333.982 C 983.009 1333.938, 995.994 1329.334, 1010 1315.096 C 1037.454 1287.189, 1051.349 1233.888, 1055.123 1142 C 1058.118 1069.098, 1051.550 1029.686, 1025.708 965.500 C 1025.044 963.850, 1020.143 953.725, 1014.817 943 C 975.933 864.694, 908.995 785.817, 822.500 716.380 C 776.608 679.539, 714.133 636.430, 684.037 620.837 C 674.313 615.799, 673.773 614.568, 678.282 607.720 C 680.172 604.849, 695.369 580.900, 712.053 554.500 C 728.737 528.100, 745.812 501.100, 749.998 494.500 C 754.183 487.900, 762.240 475.180, 767.903 466.232 C 773.565 457.285, 779.110 449.476, 780.225 448.879 C 785.287 446.171, 816.558 472.438, 830.515 491.122 C 853.811 522.306, 864.591 552.668, 878.053 625 C 885.349 664.200, 889.137 677.733, 893.640 680.684 C 899.210 684.333, 921.750 676.314, 938.927 664.572 C 965.915 646.123, 999.795 611.872, 1017.637 585 C 1032.648 562.391, 1042.538 540.309, 1049.015 514.942 C 1067.944 440.803, 1046.660 382.106, 977.515 317.759 C 954.875 296.690, 942.028 287.089, 908.490 266.171 C 834.401 219.962, 796.693 196.069, 788.395 190.074 C 747.480 160.519, 721.886 129.256, 715.054 100.490 C 713.294 93.081, 713 88.568, 713 68.986 C 713 56.415, 712.581 45.029, 712.069 43.683 C 709.897 37.970, 701.091 35.234, 690.500 36.981"/></g></defs></svg>
 <header class="top"><div class="wrap">
- <a class="brand" href="#hoje"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 20c0 3 5 5 11 5s11-2 11-5l-3-1H8z" fill="#e8b14a"/><path d="M8 19c2-4 14-4 16 0" fill="none" stroke="#e8b14a" stroke-width="2"/><path d="M16 4c3 4 3 7 0 10-3-3-3-6 0-10z" fill="#ffd36b"/></svg>Bíblia Aleph</a>
+ <a class="brand" href="#hoje"><svg viewBox="30 26 1036 1318" aria-hidden="true"><use href="#aleph"/></svg>Bíblia Aleph</a>
  <span class="sync" id="sync"></span>
  <nav class="tabs" aria-label="Seções">
   <a href="#hoje" data-v="hoje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Hoje</a>
@@ -186,16 +188,11 @@ h1,h2,h3,.pick,.brand,.mini,.devlist b,.item .ref,.day .d,.bookgrid button,.chgr
     </div>
    </div>
    <div class="art" aria-hidden="true">
-    <svg viewBox="0 0 320 260">
-     <defs><radialGradient id="glow"><stop offset="0" stop-color="#ffd36b" stop-opacity=".55"/><stop offset="1" stop-color="#ffd36b" stop-opacity="0"/></radialGradient></defs>
-     <circle cx="160" cy="92" r="110" fill="url(#glow)"/>
-     <path d="M160 34c20 26 22 46 0 68-22-22-20-42 0-68z" fill="#ffd36b"/>
-     <path d="M160 62c9 12 10 22 0 32-10-10-9-20 0-32z" fill="#fff4cf"/>
-     <path d="M70 150c0-22 60-40 90-40s90 18 90 40l-14 18H84z" fill="#e8b14a"/>
-     <path d="M84 168h152c-6 26-40 40-76 40s-70-14-76-40z" fill="#c98f22"/>
-     <path d="M236 150c26-6 40 6 34 22-5 12-22 14-34 6" fill="none" stroke="#e8b14a" stroke-width="10" stroke-linecap="round"/>
-     <ellipse cx="160" cy="112" rx="20" ry="6" fill="#7a4a0c"/>
-     <path d="M40 236h240" stroke="#5a4c30" stroke-width="4" stroke-linecap="round"/>
+    <svg viewBox="-240 -160 1576 1640"><defs><radialGradient id="glow"><stop offset="0" stop-color="#e2c681" stop-opacity=".28"/><stop offset="1" stop-color="#e2c681" stop-opacity="0"/></radialGradient></defs>
+     <circle cx="548" cy="685" r="780" fill="url(#glow)"/>
+     <circle cx="548" cy="685" r="740" fill="none" stroke="#c9a75e" stroke-opacity=".35" stroke-width="4"/>
+     <circle cx="548" cy="685" r="700" fill="none" stroke="#c9a75e" stroke-opacity=".18" stroke-width="2"/>
+     <use href="#aleph"/>
     </svg>
    </div>
   </div></div>
