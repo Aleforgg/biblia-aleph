@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bíblia Aleph</title>
-<meta name="claude:search" content="Bíblia Aleph, aplicativo cristão em português para ler a Bíblia (Bíblia Livre, tradução Almeida revisada), fazer um devocional por dia e seguir planos de leitura bíblica. A pessoa navega por livros e capítulos, busca versículos, marca favoritos, escreve anotações e acompanha o progresso de planos como a Bíblia em um ano. Tem leitura em voz alta dos capítulos, como um audiobook da Bíblia. Tem como símbolo a letra hebraica Aleph em dourado. Visual elegante de luxo em preto, bege e dourado, com tipografia Garamond, parecido com apps de Bíblia e devocional diário.">
+<meta name="claude:search" content="Bíblia Aleph, aplicativo cristão em português, inglês e espanhol (com troca de idioma e detecção automática) para ler a Bíblia (Bíblia Livre, tradução Almeida revisada), fazer um devocional por dia e seguir planos de leitura bíblica. A pessoa navega por livros e capítulos, busca versículos, marca favoritos, escreve anotações e acompanha o progresso de planos como a Bíblia em um ano. Tem leitura em voz alta dos capítulos, como um audiobook da Bíblia. Tem como símbolo a letra hebraica Aleph em dourado. Visual elegante de luxo em preto, bege e dourado, com tipografia Garamond, parecido com apps de Bíblia e devocional diário.">
 <link rel="icon" type="image/svg+xml" href="aleph.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
@@ -31,6 +31,15 @@ header.top{background:var(--noir);color:var(--goldhi);position:sticky;top:0;z-in
 header.top .wrap{display:flex;align-items:center;gap:16px;height:64px}
 .brand{display:flex;align-items:center;gap:10px;font:600 26px var(--serif);text-decoration:none;color:var(--goldhi);margin-right:auto}
 .brand svg{width:auto;height:30px}
+.lang{display:flex;border:1px solid #3a3020;order:3}
+.lang button{color:#bfae8a;font:500 13px var(--sans);letter-spacing:.06em;min-width:40px;min-height:36px;padding:0 8px}
+.lang button+button{border-left:1px solid #3a3020}
+.lang button[aria-pressed=true]{color:#16120a;background:linear-gradient(180deg,#e2c681,#b38e45)}
+.lang button:hover:not([aria-pressed=true]){color:var(--goldhi)}
+@media(max-width:1120px){.sync{display:none!important}}
+.brand{white-space:nowrap}
+@media(min-width:761px) and (max-width:1000px){nav.tabs a{padding:10px 7px}nav.tabs svg{display:none}header.top .wrap{gap:10px}}
+@media(max-width:760px){.brand{font-size:23px}.lang button{min-width:38px;min-height:40px}}
 nav.tabs{display:flex;gap:2px}
 nav.tabs a{color:#bfae8a;text-decoration:none;padding:10px 14px;font-weight:400;display:flex;align-items:center;gap:8px;min-height:44px;border-bottom:1px solid transparent}
 nav.tabs a[aria-current=page]{color:var(--goldhi);border-bottom-color:var(--gold2)}
@@ -165,12 +174,13 @@ h1,h2,h3,.readerhead .pick,.brand,.mini,.devlist b,.item .ref,.day .d,.bookgrid 
 <header class="top"><div class="wrap">
  <a class="brand" href="#hoje"><svg viewBox="30 26 1036 1318" aria-hidden="true"><use href="#aleph"/></svg>Bíblia Aleph</a>
  <span class="sync" id="sync"></span>
- <nav class="tabs" aria-label="Seções">
-  <a href="#hoje" data-v="hoje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Hoje</a>
-  <a href="#biblia" data-v="biblia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M11 8v6M8.5 10.5h5"/></svg>Bíblia</a>
-  <a href="#planos" data-v="planos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M8 14l2 2 4-4"/></svg>Planos</a>
-  <a href="#devocionais" data-v="devocionais"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg>Devocionais</a>
-  <a href="#salvos" data-v="salvos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Salvos</a>
+ <div class="lang" role="group" id="langsw" data-ial="langAria"><button data-lang="pt">PT</button><button data-lang="en">EN</button><button data-lang="es">ES</button></div>
+ <nav class="tabs" aria-label="Seções" data-ial="navAria">
+  <a href="#hoje" data-v="hoje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg><span data-i="nToday">Hoje</span></a>
+  <a href="#biblia" data-v="biblia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M11 8v6M8.5 10.5h5"/></svg><span data-i="nBible">Bíblia</span></a>
+  <a href="#planos" data-v="planos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M8 14l2 2 4-4"/></svg><span data-i="nPlans">Planos</span></a>
+  <a href="#devocionais" data-v="devocionais"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg><span data-i="nDevs">Devocionais</span></a>
+  <a href="#salvos" data-v="salvos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span data-i="nSaved">Salvos</span></a>
  </nav>
 </div></header>
 
@@ -178,13 +188,13 @@ h1,h2,h3,.readerhead .pick,.brand,.mini,.devlist b,.item .ref,.day .d,.bookgrid 
  <section class="view" id="v-hoje">
   <div class="hero"><div class="wrap">
    <div>
-    <div class="eyebrow" id="h-date">Devocional de hoje</div>
-    <h1 id="h-title">Carregando…</h1>
+    <div class="eyebrow" id="h-date" data-i="devToday">Devocional de hoje</div>
+    <h1 id="h-title" data-i="loading">Carregando…</h1>
     <blockquote id="h-verse"></blockquote>
     <cite id="h-ref"></cite>
     <div class="row" style="margin-top:20px">
-     <a class="btn gold" href="#devocionais" id="h-open">Ler o devocional</a>
-     <button class="btn ghost" id="h-chapter">Ler o capítulo</button>
+     <a class="btn gold" href="#devocionais" id="h-open" data-i="hOpen">Ler o devocional</a>
+     <button class="btn ghost" id="h-chapter" data-i="hChapter">Ler o capítulo</button>
     </div>
    </div>
    <div class="art" aria-hidden="true">
@@ -206,40 +216,40 @@ h1,h2,h3,.readerhead .pick,.brand,.mini,.devlist b,.item .ref,.day .d,.bookgrid 
 
  <section class="view" id="v-biblia"><div class="wrap">
   <div class="search">
-   <input id="q" type="search" placeholder="Buscar palavra ou referência (ex.: Jo 3:16, amor)" aria-label="Buscar na Bíblia">
-   <button class="btn" id="qbtn">Buscar</button>
+   <input id="q" type="search" placeholder="Buscar palavra ou referência (ex.: Jo 3:16, amor)" aria-label="Buscar na Bíblia" data-iph="qPh" data-ial="qAria">
+   <button class="btn" id="qbtn" data-i="search">Buscar</button>
   </div>
   <div id="results" class="results"></div>
   <div class="readerhead">
-   <button class="pick" id="pickbtn" aria-expanded="false"><span id="curname">Gênesis 1</span> <span aria-hidden="true">▾</span></button>
+   <button class="pick" id="pickbtn" aria-expanded="false"><span id="curname"></span> <span aria-hidden="true">▾</span></button>
    <div class="tools">
-    <button class="iconbtn" id="fsm" aria-label="Diminuir letra">A−</button>
-    <button class="iconbtn" id="fsp" aria-label="Aumentar letra">A+</button>
+    <button class="iconbtn" id="fsm" aria-label="Diminuir letra" data-ial="fsm">A−</button>
+    <button class="iconbtn" id="fsp" aria-label="Aumentar letra" data-ial="fsp">A+</button>
    </div>
   </div>
   <div class="player" id="player">
-   <button class="btn" id="au-play" aria-label="Ouvir capítulo">▶ Ouvir capítulo</button>
-   <button class="btn ghost" id="au-stop" hidden>■ Parar</button>
-   <select id="au-rate" aria-label="Velocidade da leitura"><option value="0.8">0,8×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option></select>
-   <label><input type="checkbox" id="au-auto" checked> Continuar no próximo capítulo</label>
+   <button class="btn" id="au-play" aria-label="Ouvir capítulo" data-ial="listenAria">▶ Ouvir capítulo</button>
+   <button class="btn ghost" id="au-stop" hidden data-i="stop">■ Parar</button>
+   <select id="au-rate" aria-label="Velocidade da leitura" data-ial="rateAria"><option value="0.8">0,8×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option></select>
+   <label><input type="checkbox" id="au-auto" checked> <span data-i="auto">Continuar no próximo capítulo</span></label>
    <span class="st" id="au-st" hidden></span>
   </div>
   <div class="picker" id="picker">
-   <h3>Antigo Testamento</h3><div class="bookgrid" id="bg-at"></div>
-   <h3>Novo Testamento</h3><div class="bookgrid" id="bg-nt"></div>
+   <h3 data-i="ot">Antigo Testamento</h3><div class="bookgrid" id="bg-at"></div>
+   <h3 data-i="nt">Novo Testamento</h3><div class="bookgrid" id="bg-nt"></div>
    <div id="chpick"></div>
   </div>
   <article class="text" id="text" aria-live="polite"></article>
   <div class="chnav">
-   <button class="btn ghost" id="prev">← Anterior</button>
-   <button class="btn ghost" id="next">Próximo →</button>
+   <button class="btn ghost" id="prev" data-i="prev">← Anterior</button>
+   <button class="btn ghost" id="next" data-i="next">Próximo →</button>
   </div>
  </div></section>
 
  <section class="view" id="v-planos"><div class="wrap">
   <div id="planlist">
-   <h1>Planos de leitura</h1>
-   <p class="muted">Escolha um plano e marque cada dia lido. Você pode seguir vários ao mesmo tempo.</p>
+   <h1 data-i="plansH">Planos de leitura</h1>
+   <p class="muted" data-i="plansP">Escolha um plano e marque cada dia lido. Você pode seguir vários ao mesmo tempo.</p>
    <div class="plans" id="plans"></div>
   </div>
   <div id="plandetail" style="display:none"></div>
@@ -247,51 +257,172 @@ h1,h2,h3,.readerhead .pick,.brand,.mini,.devlist b,.item .ref,.day .d,.bookgrid 
 
  <section class="view" id="v-devocionais"><div class="wrap">
   <div id="devdetail" class="devtext"></div>
-  <h2 style="margin-top:34px">Todos os devocionais</h2>
+  <h2 style="margin-top:34px" data-i="devsAll">Todos os devocionais</h2>
   <div class="devlist" id="devlist"></div>
  </div></section>
 
  <section class="view" id="v-salvos"><div class="wrap">
-  <h1>Salvos</h1>
-  <p class="muted">Toque em um versículo na Bíblia para favoritar ou anotar.</p>
-  <h2 style="margin-top:20px">Anotações</h2>
+  <h1 data-i="nSaved">Salvos</h1>
+  <p class="muted" data-i="savedP">Toque em um versículo na Bíblia para favoritar ou anotar.</p>
+  <h2 style="margin-top:20px" data-i="notesH">Anotações</h2>
   <div class="saved" id="notes"></div>
-  <h2 style="margin-top:28px">Favoritos</h2>
+  <h2 style="margin-top:28px" data-i="favsH">Favoritos</h2>
   <div class="saved" id="favs"></div>
  </div></section>
 
  <footer><div class="wrap">
-  Texto bíblico: Bíblia Livre (BLIVRE), Copyright © 2018 Diego Santos, Mario Sérgio e Marco Teles. Licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt_BR">Creative Commons Atribuição 4.0</a>. Palavras entre colchetes no original aparecem em itálico. Devocionais escritos para este app. <span id="syncfoot"></span>
+  <span id="credit"></span> <span id="syncfoot"></span>
  </div></footer>
 </main>
 
-<div class="actions" id="actions" role="toolbar" aria-label="Ações do versículo">
+<div class="actions" id="actions" role="toolbar" aria-label="Ações do versículo" data-ial="actAria">
  <button id="a-fav">☆ Favoritar</button>
  <button id="a-note">Anotar</button>
- <button id="a-listen">▶ Ouvir daqui</button>
- <button id="a-copy">Copiar</button>
- <button id="a-close" aria-label="Fechar">✕</button>
+ <button id="a-listen" data-i="listenHere">▶ Ouvir daqui</button>
+ <button id="a-copy" data-i="copy">Copiar</button>
+ <button id="a-close" aria-label="Fechar" data-ial="close">✕</button>
 </div>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title"><div class="card">
- <h3 id="m-title">Anotação</h3>
+ <h3 id="m-title" data-i="mTitle">Anotação</h3>
  <p class="muted small" id="m-ref"></p>
- <textarea id="m-text" placeholder="Escreva o que Deus falou com você neste versículo…"></textarea>
+ <textarea id="m-text" placeholder="Escreva o que Deus falou com você neste versículo…" data-iph="mPh"></textarea>
  <div class="row" style="margin-top:12px;justify-content:flex-end">
-  <button class="btn ghost" id="m-del">Apagar</button>
-  <button class="btn ghost" id="m-cancel">Cancelar</button>
-  <button class="btn" id="m-save">Salvar</button>
+  <button class="btn ghost" id="m-del" data-i="del">Apagar</button>
+  <button class="btn ghost" id="m-cancel" data-i="cancel">Cancelar</button>
+  <button class="btn" id="m-save" data-i="save">Salvar</button>
  </div>
 </div></div>
 <div class="toast" id="toast"></div>
-<div class="mini" id="mini"><span id="mini-t"></span><button id="mini-p" aria-label="Pausar ou continuar">⏸</button><button id="mini-s" aria-label="Parar">■</button></div>
+<div class="mini" id="mini"><span id="mini-t"></span><button id="mini-p" aria-label="Pausar ou continuar" data-ial="miniP">⏸</button><button id="mini-s" aria-label="Parar" data-ial="miniS">■</button></div>
 
 <script>
 {
-const BOOKS=[["Gênesis","Gn"],["Êxodo","Êx"],["Levítico","Lv"],["Números","Nm"],["Deuteronômio","Dt"],["Josué","Js"],["Juízes","Jz"],["Rute","Rt"],["1 Samuel","1Sm"],["2 Samuel","2Sm"],["1 Reis","1Rs"],["2 Reis","2Rs"],["1 Crônicas","1Cr"],["2 Crônicas","2Cr"],["Esdras","Ed"],["Neemias","Ne"],["Ester","Et"],["Jó","Jó"],["Salmos","Sl"],["Provérbios","Pv"],["Eclesiastes","Ec"],["Cânticos","Ct"],["Isaías","Is"],["Jeremias","Jr"],["Lamentações","Lm"],["Ezequiel","Ez"],["Daniel","Dn"],["Oseias","Os"],["Joel","Jl"],["Amós","Am"],["Obadias","Ob"],["Jonas","Jn"],["Miqueias","Mq"],["Naum","Na"],["Habacuque","Hc"],["Sofonias","Sf"],["Ageu","Ag"],["Zacarias","Zc"],["Malaquias","Ml"],["Mateus","Mt"],["Marcos","Mc"],["Lucas","Lc"],["João","Jo"],["Atos","At"],["Romanos","Rm"],["1 Coríntios","1Co"],["2 Coríntios","2Co"],["Gálatas","Gl"],["Efésios","Ef"],["Filipenses","Fp"],["Colossenses","Cl"],["1 Tessalonicenses","1Ts"],["2 Tessalonicenses","2Ts"],["1 Timóteo","1Tm"],["2 Timóteo","2Tm"],["Tito","Tt"],["Filemom","Fm"],["Hebreus","Hb"],["Tiago","Tg"],["1 Pedro","1Pe"],["2 Pedro","2Pe"],["1 João","1Jo"],["2 João","2Jo"],["3 João","3Jo"],["Judas","Jd"],["Apocalipse","Ap"]];
 const CH=[50,40,27,36,34,24,21,4,31,24,22,25,29,36,10,13,10,42,150,31,12,8,66,52,5,48,12,14,3,9,1,4,7,3,3,3,2,14,4,28,16,24,21,28,16,16,13,6,6,4,4,5,3,6,4,3,1,13,5,5,3,5,1,1,1,22];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* ---------- Language ---------- */
+const LANGS=["pt","en","es"];
+const LATAM_ES=/^America\/(Argentina|Buenos_Aires|Cordoba|Mendoza|Catamarca|Jujuy|Rosario|Bogota|Caracas|Lima|Santiago|Punta_Arenas|La_Paz|Asuncion|Montevideo|Guayaquil|Mexico_City|Monterrey|Merida|Cancun|Chihuahua|Ciudad_Juarez|Hermosillo|Mazatlan|Bahia_Banderas|Matamoros|Ojinaga|Tijuana|Guatemala|Tegucigalpa|El_Salvador|Managua|Costa_Rica|Panama|Havana|Santo_Domingo|Puerto_Rico)|^Pacific\/Galapagos|^Pacific\/Easter|^Europe\/Madrid|^Atlantic\/Canary|^Africa\/(Ceuta|Malabo)/;
+const BR_TZ=/^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Maceio|Belem|Araguaina|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Eirunepe|Santarem|Noronha)|^Europe\/Lisbon|^Atlantic\/(Azores|Madeira)|^Africa\/(Luanda|Maputo)/;
+function detectLang(){
+ const q=new URLSearchParams(location.search).get("lang");
+ if(q&&LANGS.includes(q)){try{localStorage.setItem("lamp_lang",JSON.stringify(q))}catch(e){}return q}
+ try{const s=JSON.parse(localStorage.getItem("lamp_lang"));if(LANGS.includes(s))return s}catch(e){}
+ let tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+ const list=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""]).map(l=>String(l).toLowerCase().slice(0,2));
+ const first=list[0];
+ if(first==="pt"||first==="es")return first;
+ /* Browser in English or another language, but the device is in Latin America / Iberia: follow the region */
+ if(BR_TZ.test(tz))return "pt";
+ if(LATAM_ES.test(tz))return "es";
+ for(const l of list)if(LANGS.includes(l))return l;
+ return "en";
+}
+const LANG=detectLang();
+const I18N={
+pt:{
+ htmlLang:"pt-BR",locale:"pt-BR",voice:"pt-BR",voiceRe:/^pt[-_]BR/i,voiceAny:/^pt/i,dir:"b/",dev:"devocionais.json",ver:"Bíblia Livre",
+ title:"Bíblia Aleph",
+ credit:'Texto bíblico: Bíblia Livre (BLIVRE), Copyright © 2018 Diego Santos, Mario Sérgio e Marco Teles. Licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt_BR">Creative Commons Atribuição 4.0</a>. Palavras entre colchetes no original aparecem em itálico. Devocionais escritos para este app.',
+ langAria:"Idioma",navAria:"Seções",nToday:"Hoje",nBible:"Bíblia",nPlans:"Planos",nDevs:"Devocionais",nSaved:"Salvos",
+ devToday:"Devocional de hoje",loading:"Carregando…",hOpen:"Ler o devocional",hChapter:"Ler o capítulo",
+ qPh:"Buscar palavra ou referência (ex.: Jo 3:16, amor)",qAria:"Buscar na Bíblia",search:"Buscar",fsm:"Diminuir letra",fsp:"Aumentar letra",
+ listenAria:"Ouvir capítulo",listen:"▶ Ouvir capítulo",stop:"■ Parar",rateAria:"Velocidade da leitura",auto:"Continuar no próximo capítulo",
+ ot:"Antigo Testamento",nt:"Novo Testamento",prev:"← Anterior",next:"Próximo →",
+ plansH:"Planos de leitura",plansP:"Escolha um plano e marque cada dia lido. Você pode seguir vários ao mesmo tempo.",devsAll:"Todos os devocionais",
+ savedP:"Toque em um versículo na Bíblia para favoritar ou anotar.",notesH:"Anotações",favsH:"Favoritos",
+ actAria:"Ações do versículo",fav:"☆ Favoritar",unfav:"★ Desfavoritar",note:"Anotar",editNote:"Editar anotação",listenHere:"▶ Ouvir daqui",copy:"Copiar",close:"Fechar",
+ mTitle:"Anotação",mPh:"Escreva o que Deus falou com você neste versículo…",del:"Apagar",cancel:"Cancelar",save:"Salvar",miniP:"Pausar ou continuar",miniS:"Parar",
+ syncCloud:"Salvo na sua conta",syncLocal:"Salvo neste navegador",syncFoot:"Seus favoritos, anotações e progresso: ",quota:"Espaço cheio: apague alguns itens",saveErr:"Não foi possível salvar agora",
+ hasNote:"Tem anotação",chErr:"Não foi possível carregar este capítulo. Verifique a conexão e tente de novo.",chapters:": capítulos",
+ favAdded:"Adicionado aos favoritos",favRemoved:"Removido dos favoritos",copied:"Versículo copiado",copyErr:"Não foi possível copiar",
+ noteSaved:"Anotação salva",noteRemoved:"Anotação removida",noteDeleted:"Anotação apagada",
+ min3:"Digite pelo menos 3 letras.",searching:"Buscando na Bíblia… {n} de 66 livros",results:"{n} resultados para “{q}”",more300:"Mais de 300",noResults:"Nenhum resultado para “{q}”",clear:"Limpar",
+ devN:"Devocional {i} de {n}",reflect:"Para refletir",prayer:"Oração",readDone:"✓ Lido",markRead:"Marcar como lido",readCh:"Ler {x}",todayTag:" · hoje",
+ startPlanH:"Comece um plano de leitura",startPlanP:"Leia a Bíblia com constância, um pouco por dia. Sugestão para começar: Os Evangelhos em 30 dias.",startEv:"Começar os Evangelhos",seeAll:"Ver todos os planos",
+ yourPlans:"Seus planos",day:"Dia",openPlan:"Abrir plano",planDone:"Plano concluído. Glória a Deus!",
+ contH:"Continuar lendo",contP:"Você parou em",cont:"Continuar",favsN:"{f} favoritos · {n} anotações",
+ wait:"Aguarde, carregando seus dados…",days:"dias",readPct:"{d} lidos · {p}%",start:"Começar",allPlans:"← Todos os planos",daysRead:"{d} de {n} dias lidos",jump:"Ir para o próximo dia",leave:"Sair do plano",leaveConfirm:"Toque de novo para confirmar (o progresso será apagado)",left:"Você saiu do plano",
+ open:"Abrir",edit:"Editar",remove:"Remover",noNotes:"Nenhuma anotação ainda.",noFavs:"Nenhum favorito ainda.",
+ resume:"▶ Continuar",pause:"⏸ Pausar",pausedAt:"Pausado em ",readingAt:"Lendo ",deviceVoice:" · voz do aparelho",loadChErr:"Não foi possível carregar o capítulo",noVoice:"Este aparelho não tem leitura em voz alta",busy:"A voz está ocupada, tente de novo em instantes",devErr:"Não foi possível carregar o devocional",
+ plans:{ano:["Bíblia em 1 ano","Toda a Bíblia, de Gênesis a Apocalipse, em 365 dias (3 a 4 capítulos por dia)."],nt90:["Novo Testamento em 90 dias","De Mateus a Apocalipse em três meses, cerca de 3 capítulos por dia."],evang30:["Os Evangelhos em 30 dias","A vida de Jesus em Mateus, Marcos, Lucas e João, 3 capítulos por dia."],salmos30:["Salmos em 30 dias","Cinco salmos por dia para orar e louvar."],prov31:["Provérbios em 31 dias","Um capítulo de sabedoria por dia, um para cada dia do mês."],paulo30:["Cartas de Paulo em 30 dias","De Romanos a Filemom, cerca de 3 capítulos por dia."]},
+ books:[["Gênesis","Gn"],["Êxodo","Êx"],["Levítico","Lv"],["Números","Nm"],["Deuteronômio","Dt"],["Josué","Js"],["Juízes","Jz"],["Rute","Rt"],["1 Samuel","1Sm"],["2 Samuel","2Sm"],["1 Reis","1Rs"],["2 Reis","2Rs"],["1 Crônicas","1Cr"],["2 Crônicas","2Cr"],["Esdras","Ed"],["Neemias","Ne"],["Ester","Et"],["Jó","Jó"],["Salmos","Sl"],["Provérbios","Pv"],["Eclesiastes","Ec"],["Cânticos","Ct"],["Isaías","Is"],["Jeremias","Jr"],["Lamentações","Lm"],["Ezequiel","Ez"],["Daniel","Dn"],["Oseias","Os"],["Joel","Jl"],["Amós","Am"],["Obadias","Ob"],["Jonas","Jn"],["Miqueias","Mq"],["Naum","Na"],["Habacuque","Hc"],["Sofonias","Sf"],["Ageu","Ag"],["Zacarias","Zc"],["Malaquias","Ml"],["Mateus","Mt"],["Marcos","Mc"],["Lucas","Lc"],["João","Jo"],["Atos","At"],["Romanos","Rm"],["1 Coríntios","1Co"],["2 Coríntios","2Co"],["Gálatas","Gl"],["Efésios","Ef"],["Filipenses","Fp"],["Colossenses","Cl"],["1 Tessalonicenses","1Ts"],["2 Tessalonicenses","2Ts"],["1 Timóteo","1Tm"],["2 Timóteo","2Tm"],["Tito","Tt"],["Filemom","Fm"],["Hebreus","Hb"],["Tiago","Tg"],["1 Pedro","1Pe"],["2 Pedro","2Pe"],["1 João","1Jo"],["2 João","2Jo"],["3 João","3Jo"],["Judas","Jd"],["Apocalipse","Ap"]],
+ abbr:{gen:1,ex:2,exodo:2,lev:3,num:4,deut:5,jos:6,juizes:7,sal:19,salmo:19,prov:20,ecl:21,cantares:22,isa:23,jer:24,lam:25,eze:26,dan:27,mat:40,mar:41,luc:42,joao:43,atos:44,rom:45,gal:48,efe:49,fil:50,col:51,heb:58,tia:59,apoc:66}
+},
+en:{
+ htmlLang:"en",locale:"en-US",voice:"en-US",voiceRe:/^en[-_]US/i,voiceAny:/^en/i,dir:"en/b/",dev:"devocionais.en.json",ver:"WEB",
+ title:"Aleph Bible",
+ credit:'Bible text: World English Bible (WEB), public domain. “World English Bible” is a trademark of <a href="https://ebible.org/web/">eBible.org</a>. Devotionals written for this app.',
+ langAria:"Language",navAria:"Sections",nToday:"Today",nBible:"Bible",nPlans:"Plans",nDevs:"Devotionals",nSaved:"Saved",
+ devToday:"Today’s devotional",loading:"Loading…",hOpen:"Read the devotional",hChapter:"Read the chapter",
+ qPh:"Search a word or reference (e.g. John 3:16, love)",qAria:"Search the Bible",search:"Search",fsm:"Smaller text",fsp:"Larger text",
+ listenAria:"Listen to chapter",listen:"▶ Listen to chapter",stop:"■ Stop",rateAria:"Reading speed",auto:"Continue to the next chapter",
+ ot:"Old Testament",nt:"New Testament",prev:"← Previous",next:"Next →",
+ plansH:"Reading plans",plansP:"Choose a plan and check off each day you read. You can follow several at the same time.",devsAll:"All devotionals",
+ savedP:"Tap a verse in the Bible to add it to favorites or write a note.",notesH:"Notes",favsH:"Favorites",
+ actAria:"Verse actions",fav:"☆ Favorite",unfav:"★ Unfavorite",note:"Add note",editNote:"Edit note",listenHere:"▶ Listen from here",copy:"Copy",close:"Close",
+ mTitle:"Note",mPh:"Write what God spoke to you through this verse…",del:"Delete",cancel:"Cancel",save:"Save",miniP:"Pause or resume",miniS:"Stop",
+ syncCloud:"Saved to your account",syncLocal:"Saved in this browser",syncFoot:"Your favorites, notes and progress: ",quota:"Storage full: delete some items",saveErr:"Couldn’t save right now",
+ hasNote:"Has a note",chErr:"Couldn’t load this chapter. Check your connection and try again.",chapters:": chapters",
+ favAdded:"Added to favorites",favRemoved:"Removed from favorites",copied:"Verse copied",copyErr:"Couldn’t copy",
+ noteSaved:"Note saved",noteRemoved:"Note removed",noteDeleted:"Note deleted",
+ min3:"Type at least 3 letters.",searching:"Searching the Bible… {n} of 66 books",results:"{n} results for “{q}”",more300:"More than 300",noResults:"No results for “{q}”",clear:"Clear",
+ devN:"Devotional {i} of {n}",reflect:"To reflect on",prayer:"Prayer",readDone:"✓ Read",markRead:"Mark as read",readCh:"Read {x}",todayTag:" · today",
+ startPlanH:"Start a reading plan",startPlanP:"Read the Bible consistently, a little each day. A good place to start: The Gospels in 30 days.",startEv:"Start the Gospels",seeAll:"See all plans",
+ yourPlans:"Your plans",day:"Day",openPlan:"Open plan",planDone:"Plan completed. Glory to God!",
+ contH:"Keep reading",contP:"You stopped at",cont:"Continue",favsN:"{f} favorites · {n} notes",
+ wait:"Please wait, loading your data…",days:"days",readPct:"{d} read · {p}%",start:"Start",allPlans:"← All plans",daysRead:"{d} of {n} days read",jump:"Go to the next day",leave:"Leave plan",leaveConfirm:"Tap again to confirm (your progress will be erased)",left:"You left the plan",
+ open:"Open",edit:"Edit",remove:"Remove",noNotes:"No notes yet.",noFavs:"No favorites yet.",
+ resume:"▶ Resume",pause:"⏸ Pause",pausedAt:"Paused at ",readingAt:"Reading ",deviceVoice:" · device voice",loadChErr:"Couldn’t load the chapter",noVoice:"This device can’t read aloud",busy:"The voice is busy, try again in a moment",devErr:"Couldn’t load the devotional",
+ plans:{ano:["Bible in 1 year","The whole Bible, from Genesis to Revelation, in 365 days (3 to 4 chapters a day)."],nt90:["New Testament in 90 days","From Matthew to Revelation in three months, about 3 chapters a day."],evang30:["The Gospels in 30 days","The life of Jesus in Matthew, Mark, Luke and John, 3 chapters a day."],salmos30:["Psalms in 30 days","Five psalms a day to pray and praise."],prov31:["Proverbs in 31 days","One chapter of wisdom a day, one for each day of the month."],paulo30:["Paul’s letters in 30 days","From Romans to Philemon, about 3 chapters a day."]},
+ books:[["Genesis","Gen"],["Exodus","Exod"],["Leviticus","Lev"],["Numbers","Num"],["Deuteronomy","Deut"],["Joshua","Josh"],["Judges","Judg"],["Ruth","Ruth"],["1 Samuel","1Sam"],["2 Samuel","2Sam"],["1 Kings","1Kgs"],["2 Kings","2Kgs"],["1 Chronicles","1Chr"],["2 Chronicles","2Chr"],["Ezra","Ezra"],["Nehemiah","Neh"],["Esther","Esth"],["Job","Job"],["Psalms","Ps"],["Proverbs","Prov"],["Ecclesiastes","Eccl"],["Song of Songs","Song"],["Isaiah","Isa"],["Jeremiah","Jer"],["Lamentations","Lam"],["Ezekiel","Ezek"],["Daniel","Dan"],["Hosea","Hos"],["Joel","Joel"],["Amos","Amos"],["Obadiah","Obad"],["Jonah","Jonah"],["Micah","Mic"],["Nahum","Nah"],["Habakkuk","Hab"],["Zephaniah","Zeph"],["Haggai","Hag"],["Zechariah","Zech"],["Malachi","Mal"],["Matthew","Matt"],["Mark","Mark"],["Luke","Luke"],["John","John"],["Acts","Acts"],["Romans","Rom"],["1 Corinthians","1Cor"],["2 Corinthians","2Cor"],["Galatians","Gal"],["Ephesians","Eph"],["Philippians","Phil"],["Colossians","Col"],["1 Thessalonians","1Thess"],["2 Thessalonians","2Thess"],["1 Timothy","1Tim"],["2 Timothy","2Tim"],["Titus","Titus"],["Philemon","Phlm"],["Hebrews","Heb"],["James","Jas"],["1 Peter","1Pet"],["2 Peter","2Pet"],["1 John","1John"],["2 John","2John"],["3 John","3John"],["Jude","Jude"],["Revelation","Rev"]],
+ abbr:{gn:1,ge:1,ex:2,lv:3,nu:4,nm:4,dt:5,de:5,jos:6,jdg:7,jg:7,rt:8,ru:8,"1sa":9,"2sa":10,"1ki":11,"2ki":12,"1ch":13,"2ch":14,ezr:15,ne:16,est:17,jb:18,psa:19,psalm:19,pss:19,pr:20,prv:20,ecc:21,ec:21,qoh:21,songofsolomon:22,sos:22,ss:22,is:23,je:24,jr:24,la:25,eze:26,ezk:26,dn:27,da:27,ho:28,jl:29,am:30,ob:31,jon:32,jnh:32,mi:33,na:34,hb:35,zep:36,zp:36,hg:37,zec:38,zc:38,ml:39,mt:40,mk:41,mr:41,lk:42,lu:42,jn:43,jhn:43,ac:44,ro:45,rm:45,"1co":46,"2co":47,ga:48,ep:49,php:50,pp:50,co:51,"1th":52,"2th":53,"1ti":54,"2ti":55,ti:56,phm:57,he:58,jm:59,js:59,jam:59,"1pe":60,"1p":60,"2pe":61,"2p":61,"1jn":62,"1jo":62,"2jn":63,"2jo":63,"3jn":64,"3jo":64,jud:65,jd:65,re:66,rv:66,apoc:66,revelations:66}
+},
+es:{
+ htmlLang:"es",locale:"es-419",voice:"es-MX",voiceRe:/^es[-_](419|MX|US|CO|AR|CL|PE)/i,voiceAny:/^es/i,dir:"es/b/",dev:"devocionais.es.json",ver:"RV1909",
+ title:"Biblia Aleph",
+ credit:'Texto bíblico: Reina-Valera 1909 (RV1909), dominio público, con ortografía actualizada. Las palabras entre corchetes en el original aparecen en cursiva. Devocionales escritos para esta aplicación.',
+ langAria:"Idioma",navAria:"Secciones",nToday:"Hoy",nBible:"Biblia",nPlans:"Planes",nDevs:"Devocionales",nSaved:"Guardados",
+ devToday:"Devocional de hoy",loading:"Cargando…",hOpen:"Leer el devocional",hChapter:"Leer el capítulo",
+ qPh:"Buscar palabra o referencia (ej.: Jn 3:16, amor)",qAria:"Buscar en la Biblia",search:"Buscar",fsm:"Letra más pequeña",fsp:"Letra más grande",
+ listenAria:"Escuchar capítulo",listen:"▶ Escuchar capítulo",stop:"■ Detener",rateAria:"Velocidad de lectura",auto:"Continuar con el siguiente capítulo",
+ ot:"Antiguo Testamento",nt:"Nuevo Testamento",prev:"← Anterior",next:"Siguiente →",
+ plansH:"Planes de lectura",plansP:"Elige un plan y marca cada día leído. Puedes seguir varios al mismo tiempo.",devsAll:"Todos los devocionales",
+ savedP:"Toca un versículo en la Biblia para guardarlo en favoritos o escribir una nota.",notesH:"Notas",favsH:"Favoritos",
+ actAria:"Acciones del versículo",fav:"☆ Favorito",unfav:"★ Quitar favorito",note:"Anotar",editNote:"Editar nota",listenHere:"▶ Escuchar desde aquí",copy:"Copiar",close:"Cerrar",
+ mTitle:"Nota",mPh:"Escribe lo que Dios te habló en este versículo…",del:"Borrar",cancel:"Cancelar",save:"Guardar",miniP:"Pausar o continuar",miniS:"Detener",
+ syncCloud:"Guardado en tu cuenta",syncLocal:"Guardado en este navegador",syncFoot:"Tus favoritos, notas y progreso: ",quota:"Espacio lleno: borra algunos elementos",saveErr:"No se pudo guardar ahora",
+ hasNote:"Tiene nota",chErr:"No se pudo cargar este capítulo. Revisa tu conexión e inténtalo de nuevo.",chapters:": capítulos",
+ favAdded:"Agregado a favoritos",favRemoved:"Quitado de favoritos",copied:"Versículo copiado",copyErr:"No se pudo copiar",
+ noteSaved:"Nota guardada",noteRemoved:"Nota quitada",noteDeleted:"Nota borrada",
+ min3:"Escribe al menos 3 letras.",searching:"Buscando en la Biblia… {n} de 66 libros",results:"{n} resultados para “{q}”",more300:"Más de 300",noResults:"Ningún resultado para “{q}”",clear:"Limpiar",
+ devN:"Devocional {i} de {n}",reflect:"Para reflexionar",prayer:"Oración",readDone:"✓ Leído",markRead:"Marcar como leído",readCh:"Leer {x}",todayTag:" · hoy",
+ startPlanH:"Comienza un plan de lectura",startPlanP:"Lee la Biblia con constancia, un poco cada día. Sugerencia para empezar: Los Evangelios en 30 días.",startEv:"Comenzar los Evangelios",seeAll:"Ver todos los planes",
+ yourPlans:"Tus planes",day:"Día",openPlan:"Abrir plan",planDone:"Plan completado. ¡Gloria a Dios!",
+ contH:"Seguir leyendo",contP:"Te quedaste en",cont:"Continuar",favsN:"{f} favoritos · {n} notas",
+ wait:"Espera, cargando tus datos…",days:"días",readPct:"{d} leídos · {p}%",start:"Comenzar",allPlans:"← Todos los planes",daysRead:"{d} de {n} días leídos",jump:"Ir al siguiente día",leave:"Salir del plan",leaveConfirm:"Toca de nuevo para confirmar (se borrará el progreso)",left:"Saliste del plan",
+ open:"Abrir",edit:"Editar",remove:"Quitar",noNotes:"Todavía no hay notas.",noFavs:"Todavía no hay favoritos.",
+ resume:"▶ Continuar",pause:"⏸ Pausar",pausedAt:"En pausa en ",readingAt:"Leyendo ",deviceVoice:" · voz del dispositivo",loadChErr:"No se pudo cargar el capítulo",noVoice:"Este dispositivo no puede leer en voz alta",busy:"La voz está ocupada, inténtalo de nuevo en un momento",devErr:"No se pudo cargar el devocional",
+ plans:{ano:["La Biblia en 1 año","Toda la Biblia, de Génesis a Apocalipsis, en 365 días (3 o 4 capítulos por día)."],nt90:["Nuevo Testamento en 90 días","De Mateo a Apocalipsis en tres meses, unos 3 capítulos por día."],evang30:["Los Evangelios en 30 días","La vida de Jesús en Mateo, Marcos, Lucas y Juan, 3 capítulos por día."],salmos30:["Salmos en 30 días","Cinco salmos por día para orar y alabar."],prov31:["Proverbios en 31 días","Un capítulo de sabiduría por día, uno para cada día del mes."],paulo30:["Cartas de Pablo en 30 días","De Romanos a Filemón, unos 3 capítulos por día."]},
+ books:[["Génesis","Gn"],["Éxodo","Éx"],["Levítico","Lv"],["Números","Nm"],["Deuteronomio","Dt"],["Josué","Jos"],["Jueces","Jue"],["Rut","Rt"],["1 Samuel","1S"],["2 Samuel","2S"],["1 Reyes","1R"],["2 Reyes","2R"],["1 Crónicas","1Cr"],["2 Crónicas","2Cr"],["Esdras","Esd"],["Nehemías","Neh"],["Ester","Est"],["Job","Job"],["Salmos","Sal"],["Proverbios","Pr"],["Eclesiastés","Ec"],["Cantares","Cnt"],["Isaías","Is"],["Jeremías","Jer"],["Lamentaciones","Lm"],["Ezequiel","Ez"],["Daniel","Dn"],["Oseas","Os"],["Joel","Jl"],["Amós","Am"],["Abdías","Abd"],["Jonás","Jon"],["Miqueas","Mi"],["Nahúm","Nah"],["Habacuc","Hab"],["Sofonías","Sof"],["Hageo","Hag"],["Zacarías","Zac"],["Malaquías","Mal"],["Mateo","Mt"],["Marcos","Mr"],["Lucas","Lc"],["Juan","Jn"],["Hechos","Hch"],["Romanos","Ro"],["1 Corintios","1Co"],["2 Corintios","2Co"],["Gálatas","Gá"],["Efesios","Ef"],["Filipenses","Fil"],["Colosenses","Col"],["1 Tesalonicenses","1Ts"],["2 Tesalonicenses","2Ts"],["1 Timoteo","1Ti"],["2 Timoteo","2Ti"],["Tito","Tit"],["Filemón","Flm"],["Hebreos","He"],["Santiago","Stg"],["1 Pedro","1P"],["2 Pedro","2P"],["1 Juan","1Jn"],["2 Juan","2Jn"],["3 Juan","3Jn"],["Judas","Jud"],["Apocalipsis","Ap"]],
+ abbr:{gen:1,ex:2,exo:2,lev:3,num:4,deut:5,jue:7,"1sam":9,"2sam":10,"1re":11,"2re":12,"1rey":11,"2rey":12,"1cro":13,"2cro":14,neh:16,sal:19,salmo:19,prov:20,pro:20,ecl:21,ecles:21,cant:22,cantar:22,cantardeloscantares:22,isa:23,jer:24,lam:25,eze:26,dan:27,os:28,abd:31,jon:32,miq:33,nah:34,hab:35,sof:36,ag:37,hag:37,zac:38,mal:39,mat:40,mc:41,mar:41,luc:42,jn:43,jua:43,hch:44,hech:44,rom:45,rm:45,gal:48,ga:48,efe:49,fil:50,flp:50,col:51,heb:58,stg:59,sant:59,"1pe":60,"1ped":60,"2pe":61,"2ped":61,"1jua":62,"2jua":63,"3jua":64,apoc:66}
+}};
+const T=I18N[LANG];
+const tr=(k,o)=>{let s=T[k];if(o)for(const x in o)s=s.split("{"+x+"}").join(o[x]);return s};
+function applyStatic(){
+ document.documentElement.lang=T.htmlLang;document.title=T.title;
+ document.querySelectorAll("[data-i]").forEach(e=>{e.textContent=T[e.dataset.i]});
+ document.querySelectorAll("[data-iph]").forEach(e=>{e.placeholder=T[e.dataset.iph]});
+ document.querySelectorAll("[data-ial]").forEach(e=>{e.setAttribute("aria-label",T[e.dataset.ial])});
+ $("#credit").innerHTML=T.credit;
+ const brand=$(".brand");brand.lastChild.textContent=T.title;
+ document.querySelectorAll("#au-rate option").forEach(o=>{o.textContent=(+o.value).toLocaleString(T.locale)+"×"});
+ document.querySelectorAll("#langsw [data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===LANG));
+}
+$("#langsw").onclick=e=>{const b=e.target.closest("[data-lang]");if(!b||b.dataset.lang===LANG)return;try{localStorage.setItem("lamp_lang",JSON.stringify(b.dataset.lang))}catch(x){}
+ const u=new URL(location.href);if(u.searchParams.has("lang")){u.searchParams.delete("lang");location.replace(u.pathname+u.search+u.hash)}else location.reload()};
+const BOOKS=T.books;
 const fmt=t=>esc(t).replace(/^\[([^\]]+)\]\s*:\s*/,'<b class="add" style="font-style:normal;color:var(--gold)">$1 · </b>').replace(/\]\s+([;,.:!?])/g,"]$1").replace(/\[([^\]]*)\]/g,'<span class="add">$1</span>');
 const plain=t=>t.replace(/^\[[^\]]+\]\s*:\s*/,"").replace(/\]\s+([;,.:!?])/g,"]$1").replace(/[\[\]]/g,"");
 const bname=b=>BOOKS[b-1][0];
@@ -303,19 +434,20 @@ const dayOfYear=()=>{const d=today();return Math.round((d-new Date(d.getFullYear
 
 /* ---------- Bible data ---------- */
 const cache=new Map();
-function loadBook(b){if(!cache.has(b))cache.set(b,fetch("b/"+b+".json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(e=>{cache.delete(b);throw e}));return cache.get(b)}
+function loadBook(b){if(!cache.has(b))cache.set(b,fetch(T.dir+b+".json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(e=>{cache.delete(b);throw e}));return cache.get(b)}
 
 /* ---------- Plans ---------- */
 function seq(from,to){const a=[];for(let b=from;b<=to;b++)for(let c=1;c<=CH[b-1];c++)a.push([b,c]);return a}
 function split(list,days){const out=[];for(let i=0;i<days;i++)out.push(list.slice(Math.floor(i*list.length/days),Math.floor((i+1)*list.length/days)));return out}
 const PLANS=[
- {id:"ano",t:"Bíblia em 1 ano",d:"Toda a Bíblia, de Gênesis a Apocalipse, em 365 dias (3 a 4 capítulos por dia).",days:split(seq(1,66),365)},
- {id:"nt90",t:"Novo Testamento em 90 dias",d:"De Mateus a Apocalipse em três meses, cerca de 3 capítulos por dia.",days:split(seq(40,66),90)},
- {id:"evang30",t:"Os Evangelhos em 30 dias",d:"A vida de Jesus em Mateus, Marcos, Lucas e João, 3 capítulos por dia.",days:split(seq(40,43),30)},
- {id:"salmos30",t:"Salmos em 30 dias",d:"Cinco salmos por dia para orar e louvar.",days:split(seq(19,19),30)},
- {id:"prov31",t:"Provérbios em 31 dias",d:"Um capítulo de sabedoria por dia, um para cada dia do mês.",days:split(seq(20,20),31)},
- {id:"paulo30",t:"Cartas de Paulo em 30 dias",d:"De Romanos a Filemom, cerca de 3 capítulos por dia.",days:split(seq(45,57),30)}
+ {id:"ano",days:split(seq(1,66),365)},
+ {id:"nt90",days:split(seq(40,66),90)},
+ {id:"evang30",days:split(seq(40,43),30)},
+ {id:"salmos30",days:split(seq(19,19),30)},
+ {id:"prov31",days:split(seq(20,20),31)},
+ {id:"paulo30",days:split(seq(45,57),30)}
 ];
+PLANS.forEach(p=>{[p.t,p.d]=T.plans[p.id]});
 function groupRefs(day){const g=[];for(const [b,c] of day){const l=g[g.length-1];if(l&&l.b===b&&l.e===c-1)l.e=c;else g.push({b,s:c,e:c})}return g}
 const groupLabel=x=>BOOKS[x.b-1][1]+" "+x.s+(x.e!==x.s?"–"+x.e:"");
 
@@ -324,11 +456,11 @@ let S={fav:{},note:{},plan:{},dev:{}};
 let mode="local",col=null,loaded=false;
 function loadLocal(){S={fav:LS.get("fav",{}),note:LS.get("note",{}),plan:LS.get("plan",{}),dev:LS.get("dev",{})}}
 loadLocal();
-function setSync(){const m=mode==="cloud"?"Salvo na sua conta":"Salvo neste navegador";$("#sync").textContent=m;$("#syncfoot").textContent="Seus favoritos, anotações e progresso: "+m.toLowerCase()+"."}
+function setSync(){const m=mode==="cloud"?T.syncCloud:T.syncLocal;$("#sync").textContent=m;$("#syncfoot").textContent=T.syncFoot+m.toLowerCase()+"."}
 async function put(kind,key,val){
  if(val==null)delete S[kind][key];else S[kind][key]=val;
  renderAll();
- if(mode==="cloud"){try{const ref=col.doc(kind+"_"+key);if(val==null)await ref.delete();else await ref.set({k:kind,key,v:val,t:Date.now()})}catch(e){toast(e&&e.code==="quota_exceeded"?"Espaço cheio: apague alguns itens":"Não foi possível salvar agora")}}
+ if(mode==="cloud"){try{const ref=col.doc(kind+"_"+key);if(val==null)await ref.delete();else await ref.set({k:kind,key,v:val,t:Date.now()})}catch(e){toast(e&&e.code==="quota_exceeded"?T.quota:T.saveErr)}}
  else LS.set(kind,S[kind]);
 }
 async function initCloud(){
@@ -368,15 +500,15 @@ async function openChapter(b,c,v,keepAudio){
  if(!keepAudio&&AU.on&&(AU.b!==b||AU.c!==c))stopAudio();
  pos={b,c};LS.set("pos",pos);
  $("#curname").textContent=bname(b)+" "+c;
- const el=$("#text");el.innerHTML='<p class="muted">Carregando…</p>';
+ const el=$("#text");el.innerHTML='<p class="muted">'+T.loading+'</p>';
  hideActions();$("#picker").classList.remove("on");$("#pickbtn").setAttribute("aria-expanded","false");
  try{
   const book=await loadBook(b);if(pos.b!==b||pos.c!==c)return;
   const vs=book[c-1];
-  el.innerHTML="<h2>"+esc(bname(b))+" "+c+"</h2><p>"+vs.map((t,i)=>{const k=b+"-"+c+"-"+(i+1);return '<span class="v'+(S.fav[k]?" fav":"")+'" data-k="'+k+'" tabindex="0"><sup>'+(i+1)+"</sup>"+fmt(t)+(S.note[k]?'<span class="nt" title="Tem anotação"></span>':"")+"</span> "}).join("")+"</p>";
+  el.innerHTML="<h2>"+esc(bname(b))+" "+c+"</h2><p>"+vs.map((t,i)=>{const k=b+"-"+c+"-"+(i+1);return '<span class="v'+(S.fav[k]?" fav":"")+'" data-k="'+k+'" tabindex="0"><sup>'+(i+1)+"</sup>"+fmt(t)+(S.note[k]?'<span class="nt" title="'+T.hasNote+'"></span>':"")+"</span> "}).join("")+"</p>";
   if(AU.on&&AU.b===b&&AU.c===c)markReading(AU.v,false);
   if(v){const t=el.querySelector('[data-k="'+b+"-"+c+"-"+v+'"]');if(t){t.classList.add("sel");setTimeout(()=>t.scrollIntoView({block:"center"}),50)}}
- }catch(e){el.innerHTML='<p>Não foi possível carregar este capítulo. Verifique a conexão e tente de novo.</p>'}
+ }catch(e){el.innerHTML='<p>'+T.chErr+'</p>'}
  $("#prev").disabled=b===1&&c===1;$("#next").disabled=b===66&&c===22;
  renderContinue();
 }
@@ -389,7 +521,7 @@ function renderBooks(){
  const btn=i=>'<button data-b="'+(i+1)+'"'+(pickBook===i+1?' class="cur"':"")+">"+esc(BOOKS[i][0])+"</button>";
  $("#bg-at").innerHTML=BOOKS.slice(0,39).map((_,i)=>btn(i)).join("");
  $("#bg-nt").innerHTML=BOOKS.slice(39).map((_,i)=>btn(i+39)).join("");
- $("#chpick").innerHTML=pickBook?"<h3>"+esc(bname(pickBook))+": capítulos</h3><div class='chgrid'>"+Array.from({length:CH[pickBook-1]},(_,i)=>'<button data-c="'+(i+1)+'"'+(pickBook===pos.b&&pos.c===i+1?' class="cur"':"")+">"+(i+1)+"</button>").join("")+"</div>":"";
+ $("#chpick").innerHTML=pickBook?"<h3>"+esc(bname(pickBook))+T.chapters+"</h3><div class='chgrid'>"+Array.from({length:CH[pickBook-1]},(_,i)=>'<button data-c="'+(i+1)+'"'+(pickBook===pos.b&&pos.c===i+1?' class="cur"':"")+">"+(i+1)+"</button>").join("")+"</div>":"";
 }
 $("#pickbtn").onclick=()=>{const p=$("#picker"),on=!p.classList.contains("on");p.classList.toggle("on",on);$("#pickbtn").setAttribute("aria-expanded",on);if(on){pickBook=pos.b;renderBooks()}};
 $("#picker").onclick=e=>{const b=e.target.closest("[data-b]"),c=e.target.closest("[data-c]");
@@ -402,16 +534,16 @@ function selectVerse(el){
  document.querySelectorAll(".v.sel").forEach(x=>x.classList.remove("sel"));
  if(sel===el.dataset.k){hideActions();return}
  sel=el.dataset.k;el.classList.add("sel");
- $("#a-fav").textContent=S.fav[sel]?"★ Desfavoritar":"☆ Favoritar";
- $("#a-note").textContent=S.note[sel]?"Editar anotação":"Anotar";
+ $("#a-fav").textContent=S.fav[sel]?T.unfav:T.fav;
+ $("#a-note").textContent=S.note[sel]?T.editNote:T.note;
  $("#actions").classList.add("on");
 }
 $("#text").onclick=e=>{const v=e.target.closest(".v");if(v)selectVerse(v)};
 $("#text").onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("v")){e.preventDefault();selectVerse(e.target)}};
 const kParts=k=>k.split("-").map(Number);
 async function verseText(k){const [b,c,v]=kParts(k);const bk=await loadBook(b);return bk[c-1]&&bk[c-1][v-1]||""}
-$("#a-fav").onclick=()=>{if(!sel)return;const k=sel;put("fav",k,S.fav[k]?null:1);toast(S.fav[k]?"Adicionado aos favoritos":"Removido dos favoritos");hideActions()};
-$("#a-copy").onclick=async()=>{if(!sel)return;const [b,c,v]=kParts(sel);const t=plain(await verseText(sel))+" ("+refTxt(b,c,v)+", Bíblia Livre)";try{await navigator.clipboard.writeText(t);toast("Versículo copiado")}catch(e){toast("Não foi possível copiar")}hideActions()};
+$("#a-fav").onclick=()=>{if(!sel)return;const k=sel;put("fav",k,S.fav[k]?null:1);toast(S.fav[k]?T.favAdded:T.favRemoved);hideActions()};
+$("#a-copy").onclick=async()=>{if(!sel)return;const [b,c,v]=kParts(sel);const t=plain(await verseText(sel))+" ("+refTxt(b,c,v)+", "+T.ver+")";try{await navigator.clipboard.writeText(t);toast(T.copied)}catch(e){toast(T.copyErr)}hideActions()};
 $("#a-close").onclick=hideActions;
 let noteKey=null;
 function openNote(k){noteKey=k;const [b,c,v]=kParts(k);$("#m-ref").textContent=refTxt(b,c,v);$("#m-text").value=S.note[k]||"";$("#m-del").style.display=S.note[k]?"":"none";$("#modal").classList.add("on");setTimeout(()=>$("#m-text").focus(),30)}
@@ -419,30 +551,29 @@ $("#a-note").onclick=()=>{if(sel){const k=sel;hideActions();openNote(k)}};
 const closeModal=()=>{$("#modal").classList.remove("on");noteKey=null};
 $("#m-cancel").onclick=closeModal;
 $("#modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
-$("#m-save").onclick=()=>{const t=$("#m-text").value.trim();if(noteKey){put("note",noteKey,t||null);toast(t?"Anotação salva":"Anotação removida")}closeModal()};
-$("#m-del").onclick=()=>{if(noteKey){put("note",noteKey,null);toast("Anotação apagada")}closeModal()};
+$("#m-save").onclick=()=>{const t=$("#m-text").value.trim();if(noteKey){put("note",noteKey,t||null);toast(t?T.noteSaved:T.noteRemoved)}closeModal()};
+$("#m-del").onclick=()=>{if(noteKey){put("note",noteKey,null);toast(T.noteDeleted)}closeModal()};
 addEventListener("keydown",e=>{if(e.key==="Escape"){if($("#modal").classList.contains("on"))closeModal();else hideActions()}});
 
 /* search */
 const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
-const ABBR={};BOOKS.forEach(([n,a],i)=>{ABBR[norm(n).replace(/\s/g,"")]=i+1;ABBR[norm(a)]=i+1});
-Object.assign(ABBR,{gen:1,ex:2,exodo:2,lev:3,num:4,deut:5,jos:6,juizes:7,sal:19,salmo:19,prov:20,ecl:21,cantares:22,isa:23,jer:24,lam:25,eze:26,dan:27,mat:40,mar:41,luc:42,joao:43,atos:44,rom:45,gal:48,efe:49,fil:50,col:51,heb:58,tia:59,apoc:66});
+const ABBR={};Object.assign(ABBR,T.abbr);BOOKS.forEach(([n,a],i)=>{ABBR[norm(n).replace(/\s/g,"")]=i+1;ABBR[norm(a)]=i+1});
 function parseRef(q){const m=norm(q).replace(/\s+/g," ").trim().match(/^([1-3]?\s?[a-z]+)\.?\s*(\d+)(?:\s*[:.,]\s*(\d+))?$/);if(!m)return null;const b=ABBR[m[1].replace(/\s/g,"")];if(!b)return null;const c=+m[2];if(c<1||c>CH[b-1])return null;return {b,c,v:m[3]?+m[3]:0}}
 let searchId=0;
 async function runSearch(){
  const q=$("#q").value.trim(),out=$("#results");if(!q){out.innerHTML="";return}
  const r=parseRef(q);if(r){out.innerHTML="";openChapter(r.b,r.c,r.v);return}
- if(q.length<3){out.innerHTML='<p class="muted">Digite pelo menos 3 letras.</p>';return}
+ if(q.length<3){out.innerHTML='<p class="muted">'+T.min3+'</p>';return}
  const id=++searchId,nq=norm(q),hits=[];
- out.innerHTML='<p class="muted" id="sp">Buscando na Bíblia… 0 de 66 livros</p><div class="prog"><i id="spb"></i></div>';
+ out.innerHTML='<p class="muted" id="sp">'+tr("searching",{n:0})+'</p><div class="prog"><i id="spb"></i></div>';
  for(let b=1;b<=66;b++){
   let bk;try{bk=await loadBook(b)}catch(e){continue}
   if(id!==searchId)return;
   bk.forEach((ch,ci)=>ch.forEach((t,vi)=>{if(hits.length<300&&norm(t).includes(nq))hits.push([b,ci+1,vi+1,t])}));
-  const sp=$("#sp");if(sp){sp.textContent="Buscando na Bíblia… "+b+" de 66 livros";$("#spb").style.width=(b/66*100)+"%"}
+  const sp=$("#sp");if(sp){sp.textContent=tr("searching",{n:b});$("#spb").style.width=(b/66*100)+"%"}
  }
  const re=new RegExp("("+nq.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","gi");
- out.innerHTML='<p class="muted">'+(hits.length?(hits.length>=300?"Mais de 300":hits.length)+" resultados para “"+esc(q)+"”":"Nenhum resultado para “"+esc(q)+"”")+' <button class="chip" id="qclear">Limpar</button></p>'+hits.map(([b,c,v,t])=>{
+ out.innerHTML='<p class="muted">'+(hits.length?tr("results",{n:hits.length>=300?T.more300:hits.length,q:esc(q)}):tr("noResults",{q:esc(q)}))+' <button class="chip" id="qclear">'+T.clear+'</button></p>'+hits.map(([b,c,v,t])=>{
   const p=plain(t),n=norm(p);let h="",last=0,m;re.lastIndex=0;
   while((m=re.exec(n))){h+=esc(p.slice(last,m.index))+"<mark>"+esc(p.slice(m.index,m.index+m[0].length))+"</mark>";last=m.index+m[0].length}
   h+=esc(p.slice(last));
@@ -458,16 +589,16 @@ async function devVerse(d){const [b,c,s,e]=d.r;try{const bk=await loadBook(b);re
 async function showDev(i){
  devCur=i;const d=DEV[i],[b,c,s,e]=d.r,el=$("#devdetail");
  const vt=await devVerse(d);if(devCur!==i)return;
- el.innerHTML='<p class="muted">'+(i===devToday()?"Devocional de hoje":"Devocional "+(i+1)+" de "+DEV.length)+'</p><h1>'+esc(d.t)+'</h1><blockquote>'+esc(vt)+'<br><b class="small" style="font:500 14px var(--sans);font-style:normal;color:var(--gold)">'+esc(refTxt(b,c,s,e))+'</b></blockquote><div class="prose"><p>'+esc(d.m)+'</p></div><div class="reflect"><b>Para refletir</b>'+esc(d.p)+'</div><div class="reflect"><b>Oração</b>'+esc(d.o)+'</div><div class="row"><button class="btn" id="devdone">'+(S.dev[i]?"✓ Lido":"Marcar como lido")+'</button><button class="btn ghost" id="devch">Ler '+esc(bname(b))+" "+c+'</button></div>';
+ el.innerHTML='<p class="muted">'+(i===devToday()?T.devToday:tr("devN",{i:i+1,n:DEV.length}))+'</p><h1>'+esc(d.t)+'</h1><blockquote>'+esc(vt)+'<br><b class="small" style="font:500 14px var(--sans);font-style:normal;color:var(--gold)">'+esc(refTxt(b,c,s,e))+'</b></blockquote><div class="prose"><p>'+esc(d.m)+'</p></div><div class="reflect"><b>'+T.reflect+'</b>'+esc(d.p)+'</div><div class="reflect"><b>'+T.prayer+'</b>'+esc(d.o)+'</div><div class="row"><button class="btn" id="devdone">'+(S.dev[i]?T.readDone:T.markRead)+'</button><button class="btn ghost" id="devch">'+esc(tr("readCh",{x:bname(b)+" "+c}))+'</button></div>';
  $("#devdone").onclick=()=>put("dev",String(i),S.dev[i]?null:1);
  $("#devch").onclick=()=>readAt(b,c,s);
 }
-function renderDevList(){$("#devlist").innerHTML=DEV.map((d,i)=>'<button data-i="'+i+'"'+(S.dev[i]?' class="read"':"")+"><b>"+esc(d.t)+'</b><span class="muted small">'+esc(refTxt(...d.r))+(i===devToday()?" · hoje":"")+"</span></button>").join("")}
+function renderDevList(){$("#devlist").innerHTML=DEV.map((d,i)=>'<button data-i="'+i+'"'+(S.dev[i]?' class="read"':"")+"><b>"+esc(d.t)+'</b><span class="muted small">'+esc(refTxt(...d.r))+(i===devToday()?T.todayTag:"")+"</span></button>").join("")}
 $("#devlist").onclick=e=>{const b=e.target.closest("[data-i]");if(b){showDev(+b.dataset.i);window.scrollTo({top:0,behavior:"smooth"})}};
 
 /* ---------- Home ---------- */
 async function renderHome(){
- const d=new Date();$("#h-date").textContent="Devocional de hoje · "+d.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
+ const d=new Date();$("#h-date").textContent=T.devToday+" · "+d.toLocaleDateString(T.locale,{weekday:"long",day:"numeric",month:"long"});
  if(!DEV.length)return;const dv=DEV[devToday()];
  $("#h-title").textContent=dv.t;$("#h-ref").textContent=refTxt(...dv.r);
  $("#h-verse").textContent=await devVerse(dv);
@@ -477,12 +608,12 @@ $("#h-chapter").onclick=()=>{if(DEV.length){const [b,c,s]=DEV[devToday()].r;read
 function nextDay(p){const st=S.plan[p.id];if(!st)return -1;const done=new Set(st.done||[]);for(let i=0;i<p.days.length;i++)if(!done.has(i))return i;return p.days.length}
 function renderHomePlan(){
  const active=PLANS.filter(p=>S.plan[p.id]),el=$("#h-plan");
- if(!active.length){el.innerHTML='<h3>Comece um plano de leitura</h3><p class="muted">Leia a Bíblia com constância, um pouco por dia. Sugestão para começar: Os Evangelhos em 30 dias.</p><div class="row"><button class="btn" data-start="evang30">Começar os Evangelhos</button><a class="btn ghost" href="#planos">Ver todos os planos</a></div>';return}
- el.innerHTML="<h3>Seus planos</h3>"+active.map(p=>{const n=nextDay(p),done=(S.plan[p.id].done||[]).length,pct=Math.round(done/p.days.length*100);
-  return '<div style="margin:14px 0"><div class="row" style="justify-content:space-between"><b>'+esc(p.t)+'</b><span class="muted small">'+pct+'%</span></div><div class="bar" style="margin:6px 0"><i style="width:'+pct+'%"></i></div>'+(n<p.days.length?'<div class="row small"><span class="muted">Dia '+(n+1)+":</span>"+groupRefs(p.days[n]).map(g=>'<button class="chip" data-read="'+g.b+"-"+g.s+'">'+esc(groupLabel(g))+"</button>").join("")+'<button class="chip" data-plan="'+p.id+'">Abrir plano</button></div>':'<p class="muted small">Plano concluído. Glória a Deus!</p>')+"</div>"}).join("");
+ if(!active.length){el.innerHTML='<h3>'+T.startPlanH+'</h3><p class="muted">'+T.startPlanP+'</p><div class="row"><button class="btn" data-start="evang30">'+T.startEv+'</button><a class="btn ghost" href="#planos">'+T.seeAll+'</a></div>';return}
+ el.innerHTML="<h3>"+T.yourPlans+"</h3>"+active.map(p=>{const n=nextDay(p),done=(S.plan[p.id].done||[]).length,pct=Math.round(done/p.days.length*100);
+  return '<div style="margin:14px 0"><div class="row" style="justify-content:space-between"><b>'+esc(p.t)+'</b><span class="muted small">'+pct+'%</span></div><div class="bar" style="margin:6px 0"><i style="width:'+pct+'%"></i></div>'+(n<p.days.length?'<div class="row small"><span class="muted">'+T.day+' '+(n+1)+":</span>"+groupRefs(p.days[n]).map(g=>'<button class="chip" data-read="'+g.b+"-"+g.s+'">'+esc(groupLabel(g))+"</button>").join("")+'<button class="chip" data-plan="'+p.id+'">'+T.openPlan+'</button></div>':'<p class="muted small">'+T.planDone+'</p>')+"</div>"}).join("");
 }
 function renderContinue(){
- const p=pos;$("#h-continue").innerHTML='<h3>Continuar lendo</h3><p class="muted">Você parou em <b style="color:var(--ink)">'+esc(bname(p.b)+" "+p.c)+'</b>.</p><div class="row"><button class="btn" data-read="'+p.b+"-"+p.c+'">Continuar</button><a class="btn ghost" href="#salvos">'+Object.keys(S.fav).length+" favoritos · "+Object.keys(S.note).length+" anotações</a></div>";
+ const p=pos;$("#h-continue").innerHTML='<h3>'+T.contH+'</h3><p class="muted">'+T.contP+' <b style="color:var(--ink)">'+esc(bname(p.b)+" "+p.c)+'</b>.</p><div class="row"><button class="btn" data-read="'+p.b+"-"+p.c+'">'+T.cont+'</button><a class="btn ghost" href="#salvos">'+tr("favsN",{f:Object.keys(S.fav).length,n:Object.keys(S.note).length})+"</a></div>";
 }
 document.addEventListener("click",e=>{
  const r=e.target.closest("[data-read]");if(r){const [b,c]=kParts(r.dataset.read);readAt(b,c);return}
@@ -492,40 +623,40 @@ document.addEventListener("click",e=>{
 
 /* ---------- Plans view ---------- */
 let planCur=null;
-function startPlan(id){if(mode==="cloud"&&!loaded){toast("Aguarde, carregando seus dados…");return}if(!S.plan[id])put("plan",id,{done:[],start:Date.now()});openPlan(id)}
+function startPlan(id){if(mode==="cloud"&&!loaded){toast(T.wait);return}if(!S.plan[id])put("plan",id,{done:[],start:Date.now()});openPlan(id)}
 function openPlan(id){planCur=id;go("planos");renderPlans()}
 function renderPlans(){
  $("#plans").innerHTML=PLANS.map(p=>{const st=S.plan[p.id],done=st?(st.done||[]).length:0,pct=Math.round(done/p.days.length*100);
-  return '<div class="card plan"><h3>'+esc(p.t)+'</h3><p class="muted small" style="margin:0">'+esc(p.d)+'</p><div class="meta"><span>'+p.days.length+" dias</span><span>"+(st?done+" lidos · "+pct+"%":"")+'</span></div><div class="bar"><i style="width:'+pct+'%"></i></div><div class="row" style="margin-top:14px">'+(st?'<button class="btn" data-plan="'+p.id+'">Continuar</button>':'<button class="btn ghost" data-start="'+p.id+'">Começar</button>')+"</div></div>"}).join("");
+  return '<div class="card plan"><h3>'+esc(p.t)+'</h3><p class="muted small" style="margin:0">'+esc(p.d)+'</p><div class="meta"><span>'+p.days.length+" "+T.days+"</span><span>"+(st?tr("readPct",{d:done,p:pct}):"")+'</span></div><div class="bar"><i style="width:'+pct+'%"></i></div><div class="row" style="margin-top:14px">'+(st?'<button class="btn" data-plan="'+p.id+'">'+T.cont+'</button>':'<button class="btn ghost" data-start="'+p.id+'">'+T.start+'</button>')+"</div></div>"}).join("");
  const det=$("#plandetail"),list=$("#planlist"),p=PLANS.find(x=>x.id===planCur);
  if(!p){det.style.display="none";list.style.display="";return}
  list.style.display="none";det.style.display="";
  const st=S.plan[p.id];if(!st){planCur=null;det.style.display="none";list.style.display="";return}
  const done=new Set(st.done||[]),n=nextDay(p),pct=Math.round(done.size/p.days.length*100);
  const focus=document.activeElement&&document.activeElement.dataset.day;
- det.innerHTML='<button class="btn ghost" id="pback">← Todos os planos</button><h1 style="margin-top:16px">'+esc(p.t)+'</h1><p class="muted">'+esc(p.d)+'</p><div class="row" style="justify-content:space-between"><b>'+done.size+" de "+p.days.length+' dias lidos</b><span class="muted">'+pct+'%</span></div><div class="bar" style="margin:8px 0 4px"><i style="width:'+pct+'%"></i></div><div class="row" style="margin-top:10px"><button class="chip" id="pjump">Ir para o próximo dia</button><button class="chip" id="pstop">Sair do plano</button></div><div class="days">'+p.days.map((d,i)=>'<div class="day'+(done.has(i)?" done":"")+(i===n?" next":"")+'" id="day'+i+'"><input type="checkbox" data-day="'+i+'" aria-label="Dia '+(i+1)+' lido"'+(done.has(i)?" checked":"")+'><span class="d">Dia '+(i+1)+'</span><span class="refs">'+groupRefs(d).map(g=>'<button class="chip" data-read="'+g.b+"-"+g.s+'">'+esc(groupLabel(g))+"</button>").join("")+"</span></div>").join("")+"</div>";
+ det.innerHTML='<button class="btn ghost" id="pback">'+T.allPlans+'</button><h1 style="margin-top:16px">'+esc(p.t)+'</h1><p class="muted">'+esc(p.d)+'</p><div class="row" style="justify-content:space-between"><b>'+tr("daysRead",{d:done.size,n:p.days.length})+'</b><span class="muted">'+pct+'%</span></div><div class="bar" style="margin:8px 0 4px"><i style="width:'+pct+'%"></i></div><div class="row" style="margin-top:10px"><button class="chip" id="pjump">'+T.jump+'</button><button class="chip" id="pstop">'+T.leave+'</button></div><div class="days">'+p.days.map((d,i)=>'<div class="day'+(done.has(i)?" done":"")+(i===n?" next":"")+'" id="day'+i+'"><input type="checkbox" data-day="'+i+'" aria-label="'+T.day+' '+(i+1)+' ✓"'+(done.has(i)?" checked":"")+'><span class="d">'+T.day+' '+(i+1)+'</span><span class="refs">'+groupRefs(d).map(g=>'<button class="chip" data-read="'+g.b+"-"+g.s+'">'+esc(groupLabel(g))+"</button>").join("")+"</span></div>").join("")+"</div>";
  if(focus){const f=det.querySelector('[data-day="'+focus+'"]');if(f)f.focus({preventScroll:true})}
  $("#pback").onclick=()=>{planCur=null;renderPlans();window.scrollTo(0,0)};
  $("#pjump").onclick=()=>{const t=$("#day"+Math.min(n,p.days.length-1));if(t)t.scrollIntoView({block:"center",behavior:"smooth"})};
- $("#pstop").onclick=()=>{if($("#pstop").dataset.c){put("plan",p.id,null);planCur=null;toast("Você saiu do plano")}else{$("#pstop").dataset.c=1;$("#pstop").textContent="Toque de novo para confirmar (o progresso será apagado)"}};
- det.querySelector(".days").onchange=e=>{const i=+e.target.dataset.day;if(mode==="cloud"&&!loaded){e.target.checked=!e.target.checked;toast("Aguarde, carregando seus dados…");return}const s=new Set(S.plan[p.id].done||[]);e.target.checked?s.add(i):s.delete(i);put("plan",p.id,Object.assign({},S.plan[p.id],{done:[...s].sort((a,b)=>a-b)}))};
+ $("#pstop").onclick=()=>{if($("#pstop").dataset.c){put("plan",p.id,null);planCur=null;toast(T.left)}else{$("#pstop").dataset.c=1;$("#pstop").textContent=T.leaveConfirm}};
+ det.querySelector(".days").onchange=e=>{const i=+e.target.dataset.day;if(mode==="cloud"&&!loaded){e.target.checked=!e.target.checked;toast(T.wait);return}const s=new Set(S.plan[p.id].done||[]);e.target.checked?s.add(i):s.delete(i);put("plan",p.id,Object.assign({},S.plan[p.id],{done:[...s].sort((a,b)=>a-b)}))};
 }
 
 /* ---------- Saved ---------- */
 async function renderSaved(){
  const sortK=ks=>ks.map(kParts).sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]);
  const notes=sortK(Object.keys(S.note)),favs=sortK(Object.keys(S.fav));
- const item=async([b,c,v],withNote)=>{const k=b+"-"+c+"-"+v;let t="";try{t=plain(await verseText(k))}catch(e){}return '<div class="item"><div class="row" style="justify-content:space-between"><span class="ref">'+esc(refTxt(b,c,v))+'</span><span class="row"><button class="chip" data-read="'+b+"-"+c+'">Abrir</button>'+(withNote?'<button class="chip" data-note="'+k+'">Editar</button>':'<button class="chip" data-unfav="'+k+'">Remover</button>')+'</span></div><p>'+esc(t)+"</p>"+(withNote?'<div class="note">'+esc(S.note[k])+"</div>":"")+"</div>"};
- $("#notes").innerHTML=notes.length?(await Promise.all(notes.map(x=>item(x,true)))).join(""):'<div class="empty">Nenhuma anotação ainda.</div>';
- $("#favs").innerHTML=favs.length?(await Promise.all(favs.map(x=>item(x,false)))).join(""):'<div class="empty">Nenhum favorito ainda.</div>';
+ const item=async([b,c,v],withNote)=>{const k=b+"-"+c+"-"+v;let t="";try{t=plain(await verseText(k))}catch(e){}return '<div class="item"><div class="row" style="justify-content:space-between"><span class="ref">'+esc(refTxt(b,c,v))+'</span><span class="row"><button class="chip" data-read="'+b+"-"+c+'">'+T.open+'</button>'+(withNote?'<button class="chip" data-note="'+k+'">'+T.edit+'</button>':'<button class="chip" data-unfav="'+k+'">'+T.remove+'</button>')+'</span></div><p>'+esc(t)+"</p>"+(withNote?'<div class="note">'+esc(S.note[k])+"</div>":"")+"</div>"};
+ $("#notes").innerHTML=notes.length?(await Promise.all(notes.map(x=>item(x,true)))).join(""):'<div class="empty">'+T.noNotes+'</div>';
+ $("#favs").innerHTML=favs.length?(await Promise.all(favs.map(x=>item(x,false)))).join(""):'<div class="empty">'+T.noFavs+'</div>';
 }
 $("#v-salvos").addEventListener("click",e=>{const n=e.target.closest("[data-note]");if(n)openNote(n.dataset.note);const u=e.target.closest("[data-unfav]");if(u)put("fav",u.dataset.unfav,null)});
 
 /* ---------- Render all ---------- */
 function renderAll(){
  renderHomePlan();renderContinue();renderPlans();renderDevList();renderSaved();
- document.querySelectorAll("#text .v").forEach(el=>{const k=el.dataset.k;el.classList.toggle("fav",!!S.fav[k]);const has=!!el.querySelector(".nt");if(S.note[k]&&!has)el.insertAdjacentHTML("beforeend",'<span class="nt" title="Tem anotação"></span>');if(!S.note[k]&&has)el.querySelector(".nt").remove()});
- if(devCur!=null&&$("#devdone"))$("#devdone").textContent=S.dev[devCur]?"✓ Lido":"Marcar como lido";
+ document.querySelectorAll("#text .v").forEach(el=>{const k=el.dataset.k;el.classList.toggle("fav",!!S.fav[k]);const has=!!el.querySelector(".nt");if(S.note[k]&&!has)el.insertAdjacentHTML("beforeend",'<span class="nt" title="'+T.hasNote+'"></span>');if(!S.note[k]&&has)el.querySelector(".nt").remove()});
+ if(devCur!=null&&$("#devdone"))$("#devdone").textContent=S.dev[devCur]?T.readDone:T.markRead;
 }
 
 /* ---------- Audio Bible ---------- */
@@ -537,10 +668,10 @@ $("#au-auto").checked=LS.get("auto",true);
 $("#au-auto").onchange=e=>LS.set("auto",e.target.checked);
 function audioUI(){
  const p=$("#au-play"),st=$("#au-st");
- p.textContent=!AU.on?"▶ Ouvir capítulo":AU.paused?"▶ Continuar":"⏸ Pausar";
+ p.textContent=!AU.on?T.listen:AU.paused?T.resume:T.pause;
  $("#au-stop").hidden=!AU.on;
  st.hidden=!AU.on;
- if(AU.on)st.textContent=(AU.paused?"Pausado em ":"Lendo ")+bname(AU.b)+" "+AU.c+":"+AU.v+(AU.engine==="speech"?" · voz do aparelho":"");
+ if(AU.on)st.textContent=(AU.paused?T.pausedAt:T.readingAt)+bname(AU.b)+" "+AU.c+":"+AU.v+(AU.engine==="speech"?T.deviceVoice:"");
  $("#mini").classList.toggle("on",AU.on&&curView!=="biblia");
  $("#mini-t").textContent=AU.on?bname(AU.b)+" "+AU.c:"";
  $("#mini-p").textContent=AU.paused?"▶":"⏸";
@@ -551,30 +682,30 @@ function markReading(v,scroll){
  const el=document.querySelector('#text [data-k="'+AU.b+"-"+AU.c+"-"+v+'"]');
  if(el){el.classList.add("reading");if(scroll&&curView==="biblia"){const r=el.getBoundingClientRect();if(r.top<130||r.bottom>innerHeight-110)el.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}}
 }
-function ptVoice(){const vs=speechSynthesis.getVoices();return vs.find(v=>/^pt[-_]BR/i.test(v.lang))||vs.find(v=>/^pt/i.test(v.lang))||null}
+function ptVoice(){const vs=speechSynthesis.getVoices();return vs.find(v=>T.voiceRe.test(v.lang))||vs.find(v=>T.voiceAny.test(v.lang))||null}
 function stopEngines(){AU.tok++;try{if(TTS)TTS.stop()}catch(e){}try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
 function stopAudio(){stopEngines();AU.on=false;AU.paused=false;markReading(0);audioUI()}
 async function playFrom(b,c,v){
  stopEngines();const tok=AU.tok;
- let vs;try{vs=(await loadBook(b))[c-1]}catch(e){toast("Não foi possível carregar o capítulo");return}
+ let vs;try{vs=(await loadBook(b))[c-1]}catch(e){toast(T.loadChErr);return}
  if(tok!==AU.tok)return;
  Object.assign(AU,{on:true,paused:false,b,c,v,count:vs.length});
  if(!AU.engine)AU.engine=TTS?"tts":(window.speechSynthesis?"speech":null);
- if(!AU.engine){AU.on=false;audioUI();toast("Este aparelho não tem leitura em voz alta");return}
+ if(!AU.engine){AU.on=false;audioUI();toast(T.noVoice);return}
  audioUI();markReading(v,true);
  const texts=vs.slice(v-1).map(plain);
  if(AU.engine==="tts"){
   if(!ttsHooked){ttsHooked=true;TTS.onLine(({id})=>{if(id&&AU.on&&id.startsWith(AU.tok+":")){AU.v=+id.split(":")[1];markReading(AU.v,true);audioUI()}})}
-  TTS.speak(texts.map((t,i)=>({text:t,id:tok+":"+(v+i),language:"pt-BR",rate}))).then(()=>{if(tok===AU.tok&&AU.on&&!AU.paused)chapterEnd()}).catch(e=>{
+  TTS.speak(texts.map((t,i)=>({text:t,id:tok+":"+(v+i),language:T.voice,rate}))).then(()=>{if(tok===AU.tok&&AU.on&&!AU.paused)chapterEnd()}).catch(e=>{
    if(tok!==AU.tok)return;
    const code=e&&e.code;
-   if(code==="busy"||code==="rate_limited"){AU.on=false;audioUI();toast("A voz está ocupada, tente de novo em instantes");return}
+   if(code==="busy"||code==="rate_limited"){AU.on=false;audioUI();toast(T.busy);return}
    if(AU.paused)return;
    if(["not_granted","unavailable","capability_disabled","capability_removed"].includes(code)&&window.speechSynthesis){AU.engine="speech";playFrom(b,c,AU.v)}else{AU.on=false;markReading(0);audioUI()}
   });
  }else{
   const voice=ptVoice();
-  texts.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.lang="pt-BR";if(voice)u.voice=voice;u.rate=rate;
+  texts.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.lang=T.voice;if(voice)u.voice=voice;u.rate=rate;
    u.onstart=()=>{if(tok===AU.tok){AU.v=v+i;markReading(AU.v,true);audioUI()}};
    if(i===texts.length-1)u.onend=()=>{if(tok===AU.tok&&AU.on&&!AU.paused)chapterEnd()};
    speechSynthesis.speak(u)});
@@ -601,8 +732,8 @@ $("#a-listen").onclick=()=>{if(!sel)return;const [b,c,v]=kParts(sel);hideActions
 if(window.speechSynthesis){try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}}
 
 /* ---------- Start ---------- */
-setSync();route();renderAll();openChapter(pos.b,pos.c);
-fetch("devocionais.json").then(r=>r.json()).then(d=>{DEV=d;renderHome();renderDevList();showDev(devToday())}).catch(()=>{$("#h-title").textContent="Não foi possível carregar o devocional"});
+applyStatic();setSync();route();renderAll();openChapter(pos.b,pos.c);
+fetch(T.dev).then(r=>r.json()).then(d=>{DEV=d;renderHome();renderDevList();showDev(devToday())}).catch(()=>{$("#h-title").textContent=T.devErr});
 initCloud();
 }
 </script>
