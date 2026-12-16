@@ -1,0 +1,5 @@
+{
+  "functions": {
+    "api/sermao.js": { "maxDuration": 300 }
+  }
+}
