@@ -726,7 +726,7 @@ async function put(kind,key,val){
  renderAll();
  if(mode==="supa"){try{const q=SB.from("user_data");const {error}=val==null?await q.delete().match({user_id:SBU.id,kind,key}):await q.upsert({user_id:SBU.id,kind,key,value:val,updated_at:new Date().toISOString()},{onConflict:"user_id,kind,key"});if(error)throw error}catch(e){toast(T.saveErr)}}
  else if(mode==="cloud"){try{const ref=col.doc(kind+"_"+key);if(val==null)await ref.delete();else await ref.set({k:kind,key,v:val,t:Date.now()})}catch(e){toast(e&&e.code==="quota_exceeded"?T.quota:T.saveErr)}}
- else LS.set(kind,S[kind]);
+ else if(!SB)LS.set(kind,S[kind]);
 }
 async function initCloud(){
  try{
@@ -770,7 +770,7 @@ async function getAuthCfg(){
 async function supaLoadAll(){
  const n=emptyS();
  for(let from=0;;from+=1000){
-  const {data,error}=await SB.from("user_data").select("kind,key,value").range(from,from+999);
+  const {data,error}=await SB.from("user_data").select("kind,key,value").eq("user_id",SBU.id).range(from,from+999);
   if(error)throw error;
   for(const r of data)if(n[r.kind])n[r.kind][r.key]=r.value;
   if(data.length<1000)break;
@@ -778,7 +778,8 @@ async function supaLoadAll(){
  return n;
 }
 async function migrateLocal(n){
- const flag="moved_"+SBU.id;if(LS.get(flag,false))return n;
+ // Os dados salvos neste navegador antes do login vão só para a PRIMEIRA conta que entrar aqui, e depois são apagados do navegador.
+ if(LS.get("moved_any",false)||Object.keys(localStorage).some(k=>k.startsWith("lamp_moved_"))){clearLocalData();LS.set("moved_any",true);return n}
  const loc={fav:LS.get("fav",{}),note:LS.get("note",{}),plan:LS.get("plan",{}),dev:LS.get("dev",{}),gst:LS.get("gst",{}),stud:LS.get("stud",{})};
  const rows=[];
  for(const k of KINDS)for(const key in loc[k])if(n[k][key]==null&&loc[k][key]!=null)rows.push({user_id:SBU.id,kind:k,key,value:loc[k][key]});
@@ -787,9 +788,10 @@ async function migrateLocal(n){
   for(const r of rows)n[r.kind][r.key]=r.value;
   setTimeout(()=>toast(T.aMoved),600);
  }
- LS.set(flag,true);
+ LS.set("moved_any",true);clearLocalData();
  return n;
 }
+function clearLocalData(){for(const k of KINDS)try{localStorage.removeItem("lamp_"+k)}catch(e){}}
 function renderAcct(){
  const u=SBU;$("#acct").hidden=!u;if(!u)return;
  const md=u.user_metadata||{},name=(SBP&&SBP.name)||md.full_name||md.name||u.email||"";
@@ -810,7 +812,7 @@ async function refreshUsage(){
  }catch(e){}
 }
 async function onSignedIn(session){
- SBU=session.user;gate("wait");
+ SBU=session.user;S=emptyS();mode="local";loaded=false;renderAll();gate("wait");
  try{
   const [n,p]=await Promise.all([supaLoadAll(),SB.rpc("touch_profile")]);
   SBP=p&&p.data||null;
@@ -819,7 +821,7 @@ async function onSignedIn(session){
   const u=new URL(location.href);if(u.searchParams.has("code")||u.searchParams.has("error")){u.searchParams.delete("code");u.searchParams.delete("error");u.searchParams.delete("error_description");history.replaceState(null,"",u.pathname+u.search+u.hash)}
  }catch(e){SBU=null;gate("login",T.gErr)}
 }
-function onSignedOut(){SBU=null;SBP=null;S=emptyS();mode="local";loaded=false;renderAcct();renderAll();setSync();gate("login")}
+function onSignedOut(){clearLocalData();SBU=null;SBP=null;S=emptyS();mode="local";loaded=false;renderAcct();renderAll();setSync();gate("login")}
 async function initAuth(){
  const cfg=await getAuthCfg();
  if(!cfg||cfg.auth!=="supabase"){gate("off");return false}
