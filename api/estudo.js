@@ -124,12 +124,42 @@ function limited(ip) {
   return list.length > max;
 }
 
+// Login (Supabase): se SUPABASE_URL e SUPABASE_ANON_KEY existirem, só usuários logados geram estudos,
+// com limite diário por plano (função consume_study no banco, ver supabase/schema.sql).
+const SB_URL = (process.env.SUPABASE_URL || "").replace(/\/$/, "");
+const SB_KEY = process.env.SUPABASE_ANON_KEY || process.env.SUPABASE_PUBLISHABLE_KEY || "";
+async function sb(path, token, init = {}) {
+  const r = await fetch(SB_URL + path, {
+    ...init,
+    headers: { apikey: SB_KEY, Authorization: "Bearer " + token, "Content-Type": "application/json", ...(init.headers || {}) },
+  });
+  let j = null;
+  try { j = await r.json(); } catch {}
+  return { ok: r.ok, status: r.status, json: j };
+}
+async function checkUser(req) {
+  const token = String(req.headers.authorization || "").replace(/^Bearer\s+/i, "");
+  if (!token) return { error: "login_required", status: 401 };
+  const u = await sb("/auth/v1/user", token);
+  if (!u.ok || !u.json || !u.json.id) return { error: "login_required", status: 401 };
+  const q = await sb("/rest/v1/rpc/consume_study", token, { method: "POST", body: "{}" });
+  if (!q.ok || !q.json) return { error: "server_error", status: 500 };
+  if (!q.json.ok) return { error: q.json.error === "quota" ? "quota" : "login_required", status: q.json.error === "quota" ? 429 : 401, limit: q.json.limit };
+  return { id: u.json.id, token, usage: q.json };
+}
+const refund = (a) => a && a.token ? sb("/rest/v1/rpc/refund_study", a.token, { method: "POST", body: "{}" }).catch(() => {}) : null;
+
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "POST") return res.status(405).json({ error: "method_not_allowed" });
   if (!process.env.ANTHROPIC_API_KEY) return res.status(503).json({ error: "not_configured" });
   const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "anon";
   if (limited(ip)) return res.status(429).json({ error: "rate_limited" });
+  let acct = null;
+  if (SB_URL && SB_KEY) {
+    acct = await checkUser(req).catch(() => ({ error: "server_error", status: 500 }));
+    if (acct.error) return res.status(acct.status).json({ error: acct.error, limit: acct.limit });
+  }
 
   let body = req.body;
   if (typeof body === "string") { try { body = JSON.parse(body); } catch { body = {}; } }
@@ -147,6 +177,7 @@ export default async function handler(req, res) {
   const { system, user } = buildPrompt(params);
 
   const client = new Anthropic();
+  const fail = async (status, body) => { await refund(acct); return res.status(status).json(body); };
   try {
     const response = await client.beta.messages.create({
       model: MODEL,
@@ -157,16 +188,16 @@ export default async function handler(req, res) {
       betas: ["server-side-fallback-2026-07-01"],
       fallbacks: "default",
     });
-    if (response.stop_reason === "refusal") return res.status(422).json({ error: "refused" });
-    if (response.stop_reason === "max_tokens") return res.status(502).json({ error: "truncated" });
+    if (response.stop_reason === "refusal") return fail(422, { error: "refused" });
+    if (response.stop_reason === "max_tokens") return fail(502, { error: "truncated" });
     const text = response.content.filter((b) => b.type === "text").map((b) => b.text).join("");
     let data;
-    try { data = JSON.parse(text); } catch { return res.status(502).json({ error: "bad_output" }); }
-    return res.status(200).json({ study: data });
+    try { data = JSON.parse(text); } catch { return fail(502, { error: "bad_output" }); }
+    return res.status(200).json({ study: data, usage: acct && acct.usage ? { used: acct.usage.used, limit: acct.usage.limit } : null });
   } catch (e) {
-    if (e instanceof Anthropic.RateLimitError) return res.status(429).json({ error: "rate_limited" });
-    if (e instanceof Anthropic.AuthenticationError) return res.status(503).json({ error: "not_configured" });
-    if (e instanceof Anthropic.APIError) return res.status(502).json({ error: "api_error", status: e.status });
-    return res.status(500).json({ error: "server_error" });
+    if (e instanceof Anthropic.RateLimitError) return fail(429, { error: "rate_limited" });
+    if (e instanceof Anthropic.AuthenticationError) return fail(503, { error: "not_configured" });
+    if (e instanceof Anthropic.APIError) return fail(502, { error: "api_error", status: e.status });
+    return fail(500, { error: "server_error" });
   }
 }
