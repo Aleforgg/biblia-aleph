@@ -259,10 +259,62 @@ h1,h2,h3,.readerhead .pick,.brand,.mini,.devlist b,.item .ref,.day .d,.bookgrid 
 .stnav{display:flex;justify-content:space-between;gap:10px;margin-top:26px;flex-wrap:wrap}
 .stnote{font-size:14px;border:1px dashed var(--line);padding:8px 12px;display:inline-block;margin-top:8px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---------- Conta / login ---------- */
+.gate{position:fixed;inset:0;z-index:100;background:#0c0b09 radial-gradient(ellipse at 50% 30%,rgba(201,167,94,.20),transparent 62%);color:#efe5d1;display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto}
+.gate .gbox{width:min(460px,100%);text-align:center;border:1px solid #3a3020;padding:40px 30px 30px;position:relative;background:rgba(12,11,9,.6)}
+.gate .gbox::before{content:"";position:absolute;inset:6px;border:1px solid #2f281c;pointer-events:none}
+.gate .glogo{width:auto;height:88px;margin:0 auto 14px;display:block}
+.gate h1{color:#e7cf94;font-size:clamp(38px,8vw,50px);margin-bottom:8px}
+.gate .glead{font:italic 400 21px/1.45 var(--read);margin:0 0 22px}
+.gate ul{list-style:none;padding:0;margin:0 0 26px;text-align:left;display:grid;gap:10px}
+.gate li{display:flex;gap:12px;align-items:flex-start;color:#d9ccb2;font-size:15px}
+.gate li::before{content:"";flex:none;width:7px;height:7px;margin-top:8px;transform:rotate(45deg);background:#c9a75e}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:50px;background:#fff;color:#1f1f1f;border:1px solid #dadce0;border-radius:2px;font:500 16px var(--sans)}
+.gbtn:hover{background:#f4f4f4}.gbtn:disabled{opacity:.6;cursor:default}
+.gbtn svg{width:20px;height:20px}
+.gate .gpriv{color:#8f826a;font-size:13px;margin:16px 0 0}
+.gate .gerr{color:#f0b9a8;font-size:14px;margin:14px 0 0}
+.gate .glang{display:inline-flex;border:1px solid #3a3020;margin-top:20px}
+.gate .glang button{color:#bfae8a;font:500 13px var(--sans);min-width:44px;min-height:38px}
+.gate .glang button+button{border-left:1px solid #3a3020}
+.gate .glang button[aria-pressed=true]{color:#16120a;background:linear-gradient(180deg,#e2c681,#b38e45)}
+.gate .gwait{display:flex;flex-direction:column;align-items:center;gap:16px;color:#bfae8a}
+.gate .gwait svg{height:70px;width:auto;animation:gpulse 1.6s ease-in-out infinite}
+@keyframes gpulse{50%{opacity:.45}}
+@media(prefers-reduced-motion:reduce){.gate .gwait svg{animation:none}}
+html.gated body{overflow:hidden}
+.acct{position:relative;order:4}
+.acct>button{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 4px;color:#bfae8a}
+.acct>button img,.acct .ini{width:32px;height:32px;border-radius:50%;border:1px solid #c9a75e;object-fit:cover;display:flex;align-items:center;justify-content:center;font:600 15px var(--sans);color:#e7cf94;background:#221d15}
+.acct .menu{position:absolute;right:0;top:calc(100% + 8px);width:270px;background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:0 12px 30px rgba(0,0,0,.35);padding:16px;z-index:60}
+.acct .menu b{display:block;font:600 20px var(--serif);overflow:hidden;text-overflow:ellipsis}
+.acct .menu .muted{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct .menu hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+.acct .menu .plan{display:inline-block;font:500 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);padding:2px 8px;margin-top:6px}
+.acct .menu .btn{width:100%;margin-top:4px}
+@media(max-width:760px){.acct>button img,.acct .ini{width:30px;height:30px}}
+@media print{.gate,.acct{display:none!important}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="alg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ecd598"/><stop offset=".5" stop-color="#c9a75e"/><stop offset="1" stop-color="#9c7a35"/></linearGradient><g id="aleph"><path fill="url(#alg)" fill-rule="evenodd" d="M 690.500 36.981 C 660.323 41.959, 632.637 61.266, 602.774 98.158 C 588.396 115.921, 572.834 141.458, 567.507 156.033 C 545.637 215.868, 556.767 255.563, 612.072 314.991 C 644.877 350.241, 710.949 405.100, 733.250 415.604 C 735.353 416.595, 737 418.095, 737 419.019 C 737 421.049, 738.750 418.568, 670.009 514 C 659.906 528.025, 647.151 545.800, 641.664 553.500 C 629.789 570.163, 627.298 573, 624.537 573 C 622.259 573, 603.949 562.696, 592 554.690 C 520.827 507.002, 400.706 406.769, 329.960 336.035 C 257.172 263.260, 217.363 209.270, 194.630 152.500 C 186.621 132.500, 179.178 95.102, 176.420 61 C 175.076 44.374, 173.332 42.362, 161.247 43.486 C 135.575 45.873, 111.978 64.673, 85.292 104 C 62.360 137.794, 48.576 174.645, 42.276 219 C 39.593 237.886, 39.873 285.372, 42.830 313 C 52.091 399.523, 77.782 462.690, 124.933 514.875 C 145.428 537.557, 166.391 553.805, 186.250 562.401 C 193.586 565.576, 193.559 566.687, 185.934 575.363 C 180.303 581.771, 176.246 586.732, 156.180 611.750 C 123.296 652.748, 92.585 703.273, 76.643 742.603 C 53.553 799.568, 51.009 839.015, 66.022 907.256 C 67.844 915.538, 68.927 920.394, 73.989 943 C 76.782 955.473, 78.840 963.630, 87.991 998.500 C 89.723 1005.100, 92.938 1017.475, 95.136 1026 C 100.526 1046.906, 104.255 1061.234, 107.890 1075 C 109.560 1081.325, 111.141 1087.400, 111.404 1088.500 C 111.666 1089.600, 113.729 1098.150, 115.988 1107.500 C 118.247 1116.850, 121.003 1128.325, 122.112 1133 C 123.221 1137.675, 124.576 1143.217, 125.124 1145.315 C 125.671 1147.414, 126.975 1153.489, 128.021 1158.815 C 129.067 1164.142, 131.341 1175.250, 133.075 1183.500 C 136.021 1197.516, 136.222 1199.779, 136.140 1218 C 135.882 1275.626, 121.685 1295.889, 78 1300.982 C 61.196 1302.942, 62.038 1302.412, 54.430 1315.818 C 50.783 1322.243, 47.732 1328.850, 47.650 1330.500 L 47.500 1333.500 172.792 1333.754 L 298.083 1334.008 307.792 1330.109 C 313.131 1327.964, 322.450 1324.104, 328.500 1321.532 C 334.550 1318.959, 341.084 1316.268, 343.020 1315.552 C 378.768 1302.336, 409.908 1272.655, 420.713 1241.500 C 429.788 1215.332, 426.626 1174.889, 412.894 1141.500 C 411.763 1138.750, 410.314 1135.150, 409.674 1133.500 C 399.420 1107.069, 363.675 1051.725, 340.068 1025.732 C 337.455 1022.855, 324.558 1008.311, 311.408 993.413 C 298.259 978.515, 275.792 953.090, 261.482 936.913 C 221.724 891.967, 205.337 871.465, 188.743 845.907 C 155.663 794.957, 143.505 756.786, 147.841 717.500 C 152.409 676.124, 175.186 637.920, 213.792 606.882 C 226.813 596.414, 226.919 596.358, 230.316 598.157 C 234.505 600.375, 274.395 632.426, 311 662.987 C 388.243 727.475, 423.524 756.936, 444.239 774.250 C 468.971 794.921, 478.198 802.534, 541 854.089 C 559.425 869.214, 580.800 886.774, 588.500 893.111 C 596.200 899.448, 617.350 916.548, 635.500 931.112 C 724.633 1002.632, 741.464 1015.904, 784 1048.216 C 797.475 1058.452, 815.045 1072.643, 823.045 1079.752 C 882.285 1132.394, 919.796 1199.858, 933.828 1279 C 934.949 1285.325, 936.776 1295.900, 937.886 1302.500 C 938.997 1309.100, 940.419 1317.486, 941.045 1321.136 C 941.671 1324.786, 943.036 1329.174, 944.077 1330.886 L 945.971 1334 956.735 1333.982 C 983.009 1333.938, 995.994 1329.334, 1010 1315.096 C 1037.454 1287.189, 1051.349 1233.888, 1055.123 1142 C 1058.118 1069.098, 1051.550 1029.686, 1025.708 965.500 C 1025.044 963.850, 1020.143 953.725, 1014.817 943 C 975.933 864.694, 908.995 785.817, 822.500 716.380 C 776.608 679.539, 714.133 636.430, 684.037 620.837 C 674.313 615.799, 673.773 614.568, 678.282 607.720 C 680.172 604.849, 695.369 580.900, 712.053 554.500 C 728.737 528.100, 745.812 501.100, 749.998 494.500 C 754.183 487.900, 762.240 475.180, 767.903 466.232 C 773.565 457.285, 779.110 449.476, 780.225 448.879 C 785.287 446.171, 816.558 472.438, 830.515 491.122 C 853.811 522.306, 864.591 552.668, 878.053 625 C 885.349 664.200, 889.137 677.733, 893.640 680.684 C 899.210 684.333, 921.750 676.314, 938.927 664.572 C 965.915 646.123, 999.795 611.872, 1017.637 585 C 1032.648 562.391, 1042.538 540.309, 1049.015 514.942 C 1067.944 440.803, 1046.660 382.106, 977.515 317.759 C 954.875 296.690, 942.028 287.089, 908.490 266.171 C 834.401 219.962, 796.693 196.069, 788.395 190.074 C 747.480 160.519, 721.886 129.256, 715.054 100.490 C 713.294 93.081, 713 88.568, 713 68.986 C 713 56.415, 712.581 45.029, 712.069 43.683 C 709.897 37.970, 701.091 35.234, 690.500 36.981"/></g></defs></svg>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="g-title" hidden>
+ <div class="gbox">
+  <div id="g-wait" class="gwait"><svg viewBox="30 26 1036 1318" aria-hidden="true"><use href="#aleph"/></svg><span id="g-waitmsg"></span></div>
+  <div id="g-login" hidden>
+   <svg class="glogo" viewBox="30 26 1036 1318" aria-hidden="true"><use href="#aleph"/></svg>
+   <h1 id="g-title" data-i="title">Bíblia Aleph</h1>
+   <p class="glead" data-i="gLead"></p>
+   <ul><li data-i="gB1"></li><li data-i="gB2"></li><li data-i="gB3"></li></ul>
+   <button class="gbtn" id="g-google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span data-i="gBtn"></span></button>
+   <p class="gerr" id="g-err" role="alert" hidden></p>
+   <p class="gpriv" data-i="gPriv"></p>
+   <div class="glang" role="group" data-ial="langAria"><button data-lang="pt">PT</button><button data-lang="en">EN</button><button data-lang="es">ES</button></div>
+  </div>
+ </div>
+</div>
+<script>try{var c=JSON.parse(localStorage.getItem("lamp_authcfg"));if(c&&c.auth==="supabase"){document.getElementById("gate").hidden=false;document.documentElement.classList.add("gated")}}catch(e){}</script>
 <header class="top"><div class="wrap">
  <a class="brand" href="#hoje"><svg viewBox="30 26 1036 1318" aria-hidden="true"><use href="#aleph"/></svg>Bíblia Aleph</a>
  <span class="sync" id="sync"></span>
@@ -272,6 +324,14 @@ h1,h2,h3,.readerhead .pick,.brand,.mini,.devlist b,.item .ref,.day .d,.bookgrid 
   <a href="#planos" data-v="planos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M8 14l2 2 4-4"/></svg><span data-i="nPlans">Planos</span></a>
   <a href="#estudos" data-v="estudos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5c3-1.3 6.5-1.3 10 1v14c-3.5-2.3-7-2.3-10-1z"/><path d="M22 5c-3-1.3-6.5-1.3-10 1v14c3.5-2.3 7-2.3 10-1z"/></svg><span data-i="nStudy">Estudo Bíblico</span></a>
  </nav>
+ <div class="acct" id="acct" hidden>
+  <button id="acct-btn" aria-haspopup="true" aria-expanded="false" data-ial="aMenu"><span id="acct-av"></span></button>
+  <div class="menu" id="acct-menu" hidden>
+   <b id="acct-name"></b><div class="muted small" id="acct-mail"></div><span class="plan" id="acct-plan"></span>
+   <hr><div class="small" id="acct-use"></div><hr>
+   <button class="btn ghost" id="acct-out" data-i="aOut"></button>
+  </div>
+ </div>
 </div></header>
 
 <main>
@@ -605,6 +665,13 @@ Object.assign(I18N.es,{
 Object.assign(I18N.pt,{"nStudy": "Estudo Bíblico", "stH": "Estudos bíblicos", "stFeat": "Em destaque", "stP": "Estudos completos, divididos em capítulos, com perguntas para reflexão. Leia sozinho, em família ou no seu pequeno grupo.", "stOpen": "Começar o estudo", "stCont": "Continuar o estudo", "stAll": "← Todos os estudos", "stToc": "Conteúdo", "stParts": "{n} partes", "stPrev": "← Anterior", "stNext": "Próximo →", "stBack": "Voltar ao conteúdo", "stDone": "✓ Lido", "stMark": "Marcar como lido", "stRead": "{d} de {n} lidos", "stErr": "Não foi possível carregar o estudo", "stLang": "", "stKey": "Leitura de 15 a 20 minutos por capítulo"});
 Object.assign(I18N.en,{"nStudy": "Bible Study", "stH": "Bible studies", "stFeat": "Featured", "stP": "Complete studies divided into chapters, with questions for reflection. Read alone, with your family or in your small group.", "stOpen": "Start the study", "stCont": "Continue the study", "stAll": "← All studies", "stToc": "Contents", "stParts": "{n} parts", "stPrev": "← Previous", "stNext": "Next →", "stBack": "Back to contents", "stDone": "✓ Read", "stMark": "Mark as read", "stRead": "{d} of {n} read", "stErr": "Could not load the study", "stLang": "This study is available in Portuguese.", "stKey": "15 to 20 minutes of reading per chapter"});
 Object.assign(I18N.es,{"nStudy": "Estudio Bíblico", "stH": "Estudios bíblicos", "stFeat": "Destacados", "stP": "Estudios completos, divididos en capítulos, con preguntas para reflexionar. Léelos solo, en familia o en tu grupo pequeño.", "stOpen": "Comenzar el estudio", "stCont": "Continuar el estudio", "stAll": "← Todos los estudios", "stToc": "Contenido", "stParts": "{n} partes", "stPrev": "← Anterior", "stNext": "Siguiente →", "stBack": "Volver al contenido", "stDone": "✓ Leído", "stMark": "Marcar como leído", "stRead": "{d} de {n} leídos", "stErr": "No se pudo cargar el estudio", "stLang": "Este estudio está disponible en portugués.", "stKey": "De 15 a 20 minutos de lectura por capítulo"});
+/* ---------- Account strings ---------- */
+Object.assign(I18N.pt,{gLead:"Sua Bíblia, seus devocionais e seus estudos, numa conta só sua.",gB1:"Favoritos e anotações guardados na sua conta",gB2:"Planos de leitura com seu progresso em qualquer aparelho",gB3:"Estudos bíblicos gerados com IA e salvos para você",gBtn:"Entrar com Google",gPriv:"Usamos sua conta Google só para criar seu acesso. Seus dados são somente seus.",gLoad:"Carregando sua conta…",gErr:"Não foi possível entrar agora. Tente novamente.",gLibErr:"Não foi possível carregar o login. Verifique sua internet e tente de novo.",aMenu:"Minha conta",aFree:"Plano gratuito",aPro:"Plano Pro",aUse:"Estudos com IA hoje: {n} de {m}",aOut:"Sair da conta",aMoved:"Seus dados deste navegador foram levados para sua conta."});
+Object.assign(I18N.en,{gLead:"Your Bible, your devotionals and your studies, in an account of your own.",gB1:"Favorites and notes saved to your account",gB2:"Reading plans with your progress on any device",gB3:"AI-generated Bible studies saved for you",gBtn:"Sign in with Google",gPriv:"We use your Google account only to create your access. Your data belongs to you alone.",gLoad:"Loading your account…",gErr:"Couldn’t sign in right now. Please try again.",gLibErr:"Couldn’t load sign-in. Check your connection and try again.",aMenu:"My account",aFree:"Free plan",aPro:"Pro plan",aUse:"AI studies today: {n} of {m}",aOut:"Sign out",aMoved:"Your data from this browser was moved to your account."});
+Object.assign(I18N.es,{gLead:"Tu Biblia, tus devocionales y tus estudios, en una cuenta solo tuya.",gB1:"Favoritos y notas guardados en tu cuenta",gB2:"Planes de lectura con tu progreso en cualquier dispositivo",gB3:"Estudios bíblicos generados con IA y guardados para ti",gBtn:"Continuar con Google",gPriv:"Usamos tu cuenta de Google solo para crear tu acceso. Tus datos son solo tuyos.",gLoad:"Cargando tu cuenta…",gErr:"No se pudo iniciar sesión ahora. Inténtalo de nuevo.",gLibErr:"No se pudo cargar el inicio de sesión. Revisa tu conexión e inténtalo de nuevo.",aMenu:"Mi cuenta",aFree:"Plan gratuito",aPro:"Plan Pro",aUse:"Estudios con IA hoy: {n} de {m}",aOut:"Cerrar sesión",aMoved:"Tus datos de este navegador se pasaron a tu cuenta."});
+Object.assign(I18N.pt.sErr,{login_required:"Entre com sua conta Google para gerar estudos.",quota:"Você chegou ao limite de estudos com IA de hoje no seu plano. Volte amanhã."});
+Object.assign(I18N.en.sErr,{login_required:"Sign in with your Google account to generate studies.",quota:"You’ve reached today’s AI study limit for your plan. Come back tomorrow."});
+Object.assign(I18N.es.sErr,{login_required:"Inicia sesión con tu cuenta de Google para generar estudios.",quota:"Llegaste al límite de estudios con IA de hoy en tu plan. Vuelve mañana."});
 const T=I18N[LANG];
 const tr=(k,o)=>{let s=T[k];if(o)for(const x in o)s=s.split("{"+x+"}").join(o[x]);return s};
 function applyStatic(){
@@ -615,9 +682,9 @@ function applyStatic(){
  $("#credit").innerHTML=T.credit;
  const brand=$(".brand");brand.lastChild.textContent=T.title;
  document.querySelectorAll("#au-rate option").forEach(o=>{o.textContent=(+o.value).toLocaleString(T.locale)+"×"});
- document.querySelectorAll("#langsw [data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===LANG));
+ document.querySelectorAll("#langsw [data-lang],.glang [data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===LANG));
 }
-$("#langsw").onclick=e=>{const b=e.target.closest("[data-lang]");if(!b||b.dataset.lang===LANG)return;try{localStorage.setItem("lamp_lang",JSON.stringify(b.dataset.lang))}catch(x){}
+$("#langsw").onclick=$(".glang").onclick=e=>{const b=e.target.closest("[data-lang]");if(!b||b.dataset.lang===LANG)return;try{localStorage.setItem("lamp_lang",JSON.stringify(b.dataset.lang))}catch(x){}
  const u=new URL(location.href);if(u.searchParams.has("lang")){u.searchParams.delete("lang");location.replace(u.pathname+u.search+u.hash)}else location.reload()};
 const BOOKS=T.books;
 const fmt=t=>esc(t).replace(/^\[([^\]]+)\]\s*:\s*/,'<b class="add" style="font-style:normal;color:var(--gold)">$1 · </b>').replace(/\]\s+([;,.:!?])/g,"]$1").replace(/\[([^\]]*)\]/g,'<span class="add">$1</span>');
@@ -653,11 +720,12 @@ let S={fav:{},note:{},plan:{},dev:{},gst:{},stud:{}};
 let mode="local",col=null,loaded=false;
 function loadLocal(){S={fav:LS.get("fav",{}),note:LS.get("note",{}),plan:LS.get("plan",{}),dev:LS.get("dev",{}),gst:LS.get("gst",{}),stud:LS.get("stud",{})}}
 loadLocal();
-function setSync(){const m=mode==="cloud"?T.syncCloud:T.syncLocal;$("#sync").textContent=m;$("#syncfoot").textContent=T.syncFoot+m.toLowerCase()+"."}
+function setSync(){const m=mode==="cloud"||mode==="supa"?T.syncCloud:T.syncLocal;$("#sync").textContent=m;$("#syncfoot").textContent=T.syncFoot+m.toLowerCase()+"."}
 async function put(kind,key,val){
  if(val==null)delete S[kind][key];else S[kind][key]=val;
  renderAll();
- if(mode==="cloud"){try{const ref=col.doc(kind+"_"+key);if(val==null)await ref.delete();else await ref.set({k:kind,key,v:val,t:Date.now()})}catch(e){toast(e&&e.code==="quota_exceeded"?T.quota:T.saveErr)}}
+ if(mode==="supa"){try{const q=SB.from("user_data");const {error}=val==null?await q.delete().match({user_id:SBU.id,kind,key}):await q.upsert({user_id:SBU.id,kind,key,value:val,updated_at:new Date().toISOString()},{onConflict:"user_id,kind,key"});if(error)throw error}catch(e){toast(T.saveErr)}}
+ else if(mode==="cloud"){try{const ref=col.doc(kind+"_"+key);if(val==null)await ref.delete();else await ref.set({k:kind,key,v:val,t:Date.now()})}catch(e){toast(e&&e.code==="quota_exceeded"?T.quota:T.saveErr)}}
  else LS.set(kind,S[kind]);
 }
 async function initCloud(){
@@ -675,6 +743,110 @@ async function initCloud(){
   },()=>{mode="local";loadLocal();setSync();renderAll()});
  }catch(e){}
 }
+
+/* ---------- Conta (login com Google via Supabase) ---------- */
+const SB_CDN="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js";
+let SB=null,SBU=null,SBP=null;
+const KINDS=["fav","note","plan","dev","gst","stud"];
+const emptyS=()=>({fav:{},note:{},plan:{},dev:{},gst:{},stud:{}});
+function gate(state,err){
+ const g=$("#gate");
+ if(state==="off"){g.hidden=true;document.documentElement.classList.remove("gated");return}
+ g.hidden=false;document.documentElement.classList.add("gated");
+ $("#g-wait").hidden=state!=="wait";$("#g-login").hidden=state!=="login";
+ $("#g-waitmsg").textContent=T.gLoad;
+ const e=$("#g-err");e.hidden=!err;e.textContent=err||"";
+ if(state==="login")$("#g-google").disabled=false;
+}
+function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+async function getAuthCfg(){
+ try{
+  const r=await fetch("api/config",{cache:"no-store"});
+  if(r.ok&&(r.headers.get("content-type")||"").includes("json")){const c=await r.json();LS.set("authcfg",c);return c}
+  if(r.status===404||r.ok){LS.set("authcfg",null);return null}
+ }catch(e){}
+ return LS.get("authcfg",null);
+}
+async function supaLoadAll(){
+ const n=emptyS();
+ for(let from=0;;from+=1000){
+  const {data,error}=await SB.from("user_data").select("kind,key,value").range(from,from+999);
+  if(error)throw error;
+  for(const r of data)if(n[r.kind])n[r.kind][r.key]=r.value;
+  if(data.length<1000)break;
+ }
+ return n;
+}
+async function migrateLocal(n){
+ const flag="moved_"+SBU.id;if(LS.get(flag,false))return n;
+ const loc={fav:LS.get("fav",{}),note:LS.get("note",{}),plan:LS.get("plan",{}),dev:LS.get("dev",{}),gst:LS.get("gst",{}),stud:LS.get("stud",{})};
+ const rows=[];
+ for(const k of KINDS)for(const key in loc[k])if(n[k][key]==null&&loc[k][key]!=null)rows.push({user_id:SBU.id,kind:k,key,value:loc[k][key]});
+ if(rows.length){
+  for(let i=0;i<rows.length;i+=500){const {error}=await SB.from("user_data").upsert(rows.slice(i,i+500),{onConflict:"user_id,kind,key"});if(error)throw error}
+  for(const r of rows)n[r.kind][r.key]=r.value;
+  setTimeout(()=>toast(T.aMoved),600);
+ }
+ LS.set(flag,true);
+ return n;
+}
+function renderAcct(){
+ const u=SBU;$("#acct").hidden=!u;if(!u)return;
+ const md=u.user_metadata||{},name=(SBP&&SBP.name)||md.full_name||md.name||u.email||"";
+ const pic=(SBP&&SBP.avatar_url)||md.avatar_url||md.picture;
+ const av=$("#acct-av");av.innerHTML="";
+ if(pic){const i=document.createElement("img");i.src=pic;i.alt="";i.referrerPolicy="no-referrer";i.onerror=()=>{av.innerHTML='<span class="ini"></span>';av.firstChild.textContent=(name[0]||"?").toUpperCase()};av.appendChild(i)}
+ else{av.innerHTML='<span class="ini"></span>';av.firstChild.textContent=(name[0]||"?").toUpperCase()}
+ $("#acct-name").textContent=name;$("#acct-mail").textContent=u.email||"";
+ $("#acct-plan").textContent=SBP&&SBP.plan==="pro"?T.aPro:T.aFree;
+}
+async function refreshUsage(){
+ const el=$("#acct-use");el.textContent="";
+ try{
+  const {data}=await SB.from("usage").select("studies,day").eq("user_id",SBU.id).order("day",{ascending:false}).limit(1);
+  const d=new Date(),iso=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  const used=data&&data[0]&&data[0].day===iso?data[0].studies:0;
+  el.textContent=tr("aUse",{n:used,m:SBP&&SBP.plan==="pro"?50:3});
+ }catch(e){}
+}
+async function onSignedIn(session){
+ SBU=session.user;gate("wait");
+ try{
+  const [n,p]=await Promise.all([supaLoadAll(),SB.rpc("touch_profile")]);
+  SBP=p&&p.data||null;
+  S=await migrateLocal(n);mode="supa";loaded=true;
+  setSync();renderAll();renderAcct();gate("off");
+  const u=new URL(location.href);if(u.searchParams.has("code")||u.searchParams.has("error")){u.searchParams.delete("code");u.searchParams.delete("error");u.searchParams.delete("error_description");history.replaceState(null,"",u.pathname+u.search+u.hash)}
+ }catch(e){SBU=null;gate("login",T.gErr)}
+}
+function onSignedOut(){SBU=null;SBP=null;S=emptyS();mode="local";loaded=false;renderAcct();renderAll();setSync();gate("login")}
+async function initAuth(){
+ const cfg=await getAuthCfg();
+ if(!cfg||cfg.auth!=="supabase"){gate("off");return false}
+ gate("wait");
+ try{if(!window.supabase)await loadScript(SB_CDN)}catch(e){gate("login",T.gLibErr);$("#g-google").onclick=()=>location.reload();return true}
+ SB=supabase.createClient(cfg.url,cfg.key,{auth:{flowType:"pkce",detectSessionInUrl:true,persistSession:true,autoRefreshToken:true}});
+ const qp=new URLSearchParams(location.search);const urlErr=qp.get("error_description")||qp.get("error");
+ SB.auth.onAuthStateChange((ev,session)=>{
+  setTimeout(()=>{
+   if(session&&session.user){if(!SBU||SBU.id!==session.user.id)onSignedIn(session)}
+   else if(ev==="SIGNED_OUT"||ev==="INITIAL_SESSION")onSignedOut();
+   if(urlErr&&!session)gate("login",T.gErr);
+  },0);
+ });
+ $("#g-google").onclick=async()=>{
+  $("#g-google").disabled=true;
+  const back=location.origin+location.pathname;
+  const {error}=await SB.auth.signInWithOAuth({provider:"google",options:{redirectTo:back,queryParams:{prompt:"select_account"}}});
+  if(error)gate("login",T.gErr);
+ };
+ return true;
+}
+$("#acct-btn").onclick=e=>{e.stopPropagation();const m=$("#acct-menu"),open=m.hidden;m.hidden=!open;$("#acct-btn").setAttribute("aria-expanded",open);if(open)refreshUsage()};
+document.addEventListener("click",e=>{if(!e.target.closest("#acct")){$("#acct-menu").hidden=true;$("#acct-btn").setAttribute("aria-expanded","false")}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#acct-menu").hidden=true});
+$("#acct-out").onclick=async()=>{$("#acct-menu").hidden=true;try{await SB.auth.signOut()}catch(e){}onSignedOut()};
+document.addEventListener("visibilitychange",async()=>{if(document.visibilityState==="visible"&&mode==="supa"&&SBU){try{S=await supaLoadAll();renderAll()}catch(e){}}});
 
 /* ---------- Routing ---------- */
 let curView="hoje";
@@ -1134,8 +1306,10 @@ async function askStudy(p){
   catch(e){throw {code:e&&e.code==="rate_limited"?"rate_limited":e&&e.code==="not_granted"?"not_granted":"generic"}}
  }
  let r;
- try{r=await fetch("api/estudo",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)})}catch(e){throw {code:"no_backend"}}
- if(!r.ok){let j={};try{j=await r.json()}catch(e){}throw {code:r.status===404||r.status===405?"no_backend":(j.error||"generic")}}
+ const hd={"Content-Type":"application/json"};
+ if(SB){const {data}=await SB.auth.getSession();if(data&&data.session)hd.Authorization="Bearer "+data.session.access_token}
+ try{r=await fetch("api/estudo",{method:"POST",headers:hd,body:JSON.stringify(p)})}catch(e){throw {code:"no_backend"}}
+ if(!r.ok){let j={};try{j=await r.json()}catch(e){}if(j.error==="login_required"&&SB)gate("login");throw {code:r.status===404||r.status===405?"no_backend":(j.error||"generic")}}
  const j=await r.json();return j.study;
 }
 async function generateStudy(){
@@ -1225,7 +1399,7 @@ $("#s-saved").addEventListener("click",e=>{
 /* ---------- Start ---------- */
 applyStatic();initGen();setSync();route();renderAll();openChapter(pos.b,pos.c);
 fetch(T.dev).then(r=>r.json()).then(d=>{DEV=d;renderHome();renderDevList();showDev(devToday())}).catch(()=>{$("#h-title").textContent=T.devErr});
-initCloud();
+initAuth().then(on=>{if(!on)initCloud()});
 }
 </script>
 </body>
