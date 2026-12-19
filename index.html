@@ -216,8 +216,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:20px 0;font-size
 }
 h1,h2,h3,.readerhead .pick,.brand,.mini,.devlist b,.item .ref,.day .d,.bookgrid button,.chgrid button{font-variant-numeric:lining-nums}
 /* Studies */
-.gen{margin-top:48px;padding-top:30px;border-top:1px solid var(--line)}
-.gen .sform>h2{margin:0 0 8px}
+.gen .sform>h1{margin:0 0 8px}
 .lq{background:var(--goldbg);border-left:2px solid var(--gold);padding:10px 18px 4px;margin:14px 0}
 .lq b{display:block;font:600 15px var(--sans);color:var(--gold);margin-bottom:4px}
 .lq ol{margin:0 0 8px}
@@ -298,11 +297,6 @@ h1,h2,h3,.readerhead .pick,.brand,.mini,.devlist b,.item .ref,.day .d,.bookgrid 
    </div>
   </div></div>
   <div class="wrap">
-   <div class="hstudy">
-    <div class="eyebrow2" data-i="stFeat">Em destaque</div>
-    <h2 data-i="stH">Estudos bíblicos</h2>
-    <div class="stgrid feat" id="h-studies"></div>
-   </div>
    <div class="grid2">
     <div class="card" id="h-plan"></div>
     <div class="card" id="h-continue"></div>
@@ -368,13 +362,10 @@ h1,h2,h3,.readerhead .pick,.brand,.mini,.devlist b,.item .ref,.day .d,.bookgrid 
 
  <section class="view" id="v-estudos"><div class="wrap">
   <div id="stlist">
-   <h1 data-i="stH" class="no-print">Estudos bíblicos</h1>
-   <p class="muted no-print" data-i="stP">Estudos completos, divididos em capítulos, com perguntas para reflexão. Leia sozinho, em família ou no seu pequeno grupo.</p>
-   <div class="stgrid no-print" id="studies"></div>
    <div id="gen" class="gen">
     <div id="s-form" class="sform">
      <div class="eyebrow2" data-i="gEy">Gerador de estudos</div>
-     <h2 data-i="gH">Monte o seu estudo bíblico</h2>
+     <h1 data-i="gH">Monte o seu estudo bíblico</h1>
      <p class="muted" data-i="gP"></p>
      <div class="card">
       <div class="smodes" role="group" id="s-modes" data-ial="sModeAria">
@@ -860,10 +851,7 @@ $("#v-salvos").addEventListener("click",e=>{const n=e.target.closest("[data-note
 
 
 /* ---------- Bible studies ---------- */
-const STUDIES=[
- {id:"salvos-pela-graca",t:"Salvos pela Graça",st:"Um estudo bíblico sobre o dom gratuito de Deus e a salvação pela fé em Jesus Cristo",n:14},
- {id:"prosperidade",t:"Prosperidade segundo o Coração de Deus",st:"Um estudo bíblico sobre provisão, trabalho, generosidade e contentamento",n:14}
-];
+const STUDIES=[];
 const stCache={};let stCur=null,stSec=null;
 const stCover=id=>"estudos/"+id+".jpg";
 const stLoad=id=>stCache[id]||(stCache[id]=fetch("estudos/"+id+".json").then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete stCache[id];throw e}));
@@ -872,8 +860,7 @@ function stCard(x,feat){
  const d=stDone(x.id).length,pct=Math.round(d/x.n*100);
  return '<button class="stcard'+(feat?" stfeat":"")+'" data-study="'+x.id+'"><img src="'+stCover(x.id)+'" alt="'+esc(x.t)+'" loading="lazy" width="810" height="1080"><div class="tx"><b>'+esc(x.t)+'</b><span class="muted">'+esc(x.st)+'</span><span class="meta"><span>'+tr("stParts",{n:x.n})+'</span><span>'+(d?pct+"%":"")+"</span></span>"+(feat?'<span class="btn gold">'+(d?T.stCont:T.stOpen)+"</span>":"")+"</div></button>"}
 function renderStudies(){
- $("#h-studies").innerHTML=STUDIES.map(x=>stCard(x,true)).join("");
- $("#studies").innerHTML=STUDIES.map(x=>stCard(x,false)).join("");
+ const hs=$("#h-studies"),ls=$("#studies");if(hs)hs.innerHTML=STUDIES.map(x=>stCard(x,true)).join("");if(ls)ls.innerHTML=STUDIES.map(x=>stCard(x,false)).join("");
  if(stCur&&$("#stdetail").style.display!=="none")renderStudy();
 }
 function openStudy(id,sec){stCur=id;stSec=sec==null?null:sec;go("estudos");renderStudy();window.scrollTo(0,0)}
