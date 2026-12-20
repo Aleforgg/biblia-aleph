@@ -74,7 +74,7 @@ main{padding:28px 0 40px}
 .hero .art svg{width:min(300px,100%);height:auto}
 .hero .btn.ghost{color:#efe5d1;border-color:#5a4c30}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero .art{display:none}}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;margin-top:28px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;margin-top:28px}.grid2:has(#h-continue[hidden]) #h-plan{grid-column:1/-1}
 .prose p{margin:0 0 .9em;font:19px/1.7 var(--read)}
 .reflect{background:var(--goldbg);border-left:2px solid var(--gold);padding:14px 18px;margin:14px 0;font:18px/1.6 var(--read)}
 .reflect b{display:block;margin-bottom:4px;font:600 15px var(--sans);color:var(--gold)}
@@ -426,14 +426,11 @@ html.gated body{overflow:hidden}
    <div id="gen" class="gen">
     <div id="s-form" class="sform">
      <div class="eyebrow2" data-i="gEy">Gerador de estudos</div>
-     <h1 data-i="gH">Monte o seu estudo bíblico</h1>
+     <h1 data-i="gH">Monte seu estudo para pregação</h1>
      <p class="muted" data-i="gP"></p>
      <div class="card">
       <div class="smodes" role="group" id="s-modes" data-ial="sModeAria">
        <button data-mode="tema" aria-pressed="true" data-i="sMTheme">Tema</button>
-       <button data-mode="personagem" aria-pressed="false" data-i="sMChar">Personagem</button>
-       <button data-mode="historia" aria-pressed="false" data-i="sMStory">História bíblica</button>
-       <button data-mode="passagem" aria-pressed="false" data-i="sMPass">Livro ou passagem</button>
       </div>
       <textarea id="s-q" maxlength="400" data-ial="sQAria"></textarea>
       <div class="sopts">
@@ -443,7 +440,6 @@ html.gated body{overflow:hidden}
       </div>
       <div class="row">
        <button class="btn gold" id="s-go" data-i="sGo">Gerar estudo</button>
-       <button class="btn ghost" id="s-rand" data-i="sRand">Sugerir um tema</button>
       </div>
      </div>
      <div class="sugs" id="s-sugs"></div>
@@ -600,12 +596,12 @@ es:{
 }};
 /* ---------- Study generator strings ---------- */
 Object.assign(I18N.pt,{
- gEy:"Gerador de estudos",gH:"Monte o seu estudo bíblico",gP:"Digite um tema, um personagem, uma história ou um livro da Bíblia. O app prepara um estudo bíblico completo, com contexto, palavras no original, lições, perguntas para reflexão e referências cruzadas.",
+ gEy:"Gerador de estudos",gH:"Monte seu estudo para pregação",gP:"Digite um tema. O app prepara um estudo bíblico completo para pregar, com contexto, palavras no original, lições, perguntas para reflexão e referências cruzadas.",
  sModeAria:"Tipo de pedido",sMTheme:"Tema",sMChar:"Personagem",sMStory:"História bíblica",sMPass:"Livro ou passagem",sQAria:"Tema, personagem, história ou passagem",
  sPh:{tema:"Ex.: fé em tempos de crise, perdão, ansiedade, gratidão…",personagem:"Ex.: Davi, Rute, José do Egito, o apóstolo Pedro…",historia:"Ex.: o filho pródigo volta para casa e o pai o recebe com festa…",passagem:"Ex.: Salmo 23, Romanos 8, o Sermão do Monte, a carta de Tiago…"},
- sStyle:"Abordagem",sDur:"Tempo de estudo",sAud:"Para quem",sGo:"Gerar estudo",sRand:"Sugerir um tema",
- styles:{tematico:"Temático",expositivo:"Expositivo (versículo por versículo)",indutivo:"Indutivo (com perguntas)",narrativo:"Narrativo / biográfico"},durs:{20:"20 minutos",30:"30 minutos",45:"45 minutos",60:"60 minutos"},
- auds:{celula:"Célula / pequeno grupo",individual:"Estudo pessoal",ebd:"Escola Bíblica (classe)",jovens:"Jovens",criancas:"Crianças",novos:"Novos convertidos"},
+ sStyle:"Abordagem",sDur:"Tempo de pregação",sAud:"Para quem",sGo:"Gerar estudo",sRand:"Sugerir um tema",
+ styles:{tematico:"Temático",expositivo:"Expositivo (versículo por versículo)",indutivo:"Indutivo (com perguntas)",narrativo:"Narrativo / biográfico"},durs:{5:"5 minutos",10:"10 minutos",20:"20 minutos",30:"30 minutos",45:"45 minutos",60:"60 minutos"},
+ auds:{culto:"Culto normal",libertacao:"Culto de libertação",familia:"Culto da família",adoracao:"Culto de adoração",pentecostes:"Culto de Pentecostes",poder:"Culto da busca de poder",ceia:"Culto de Santa Ceia",mulheres:"Culto de mulheres",homens:"Culto de homens",milagres:"Culto de milagres",espirito:"Culto da busca pelo Espírito Santo",celula:"Célula / pequeno grupo",individual:"Estudo pessoal",ebd:"Escola Bíblica (classe)",jovens:"Jovens",criancas:"Crianças",novos:"Novos convertidos"},
  sugH:{tema:"Temas para estudar",personagem:"Personagens bíblicos",historia:"Histórias bíblicas",passagem:"Livros e passagens"},
  sug:{tema:["Fé em tempos de crise","Perdão que liberta","Ansiedade e a paz de Deus","A graça que nos alcança","Família segundo o coração de Deus","Esperança que não decepciona","O poder da oração","Gratidão em todas as coisas","Propósito e chamado","Generosidade e mordomia","O fruto do Espírito","Santidade no dia a dia"],
   personagem:["Davi","José do Egito","Moisés","Elias","Rute","Ester","Daniel","Pedro","Paulo","Maria, mãe de Jesus","Abraão","Neemias","Gideão","Jó"],
@@ -621,12 +617,12 @@ Object.assign(I18N.pt,{
  sSavedH:"Meus estudos gerados",sSavedOk:"Estudo salvo",sCopied:"Estudo copiado",sNoSaved:"Nenhum estudo salvo ainda.",sIdeaSet:"Ideia escolhida. Toque em Gerar estudo."
 });
 Object.assign(I18N.en,{
- gEy:"Study generator",gH:"Build your own Bible study",gP:"Type a theme, a character, a story or a book of the Bible. The app prepares a complete Bible study, with background, key words in the original, lessons, reflection questions and cross references.",
+ gEy:"Study generator",gH:"Build your study for preaching",gP:"Type a theme. The app prepares a complete Bible study to preach, with background, key words in the original, lessons, reflection questions and cross references.",
  sModeAria:"Request type",sMTheme:"Theme",sMChar:"Character",sMStory:"Bible story",sMPass:"Book or passage",sQAria:"Theme, character, story or passage",
  sPh:{tema:"E.g. faith in hard times, forgiveness, anxiety, gratitude…",personagem:"E.g. David, Ruth, Joseph, the apostle Peter…",historia:"E.g. the prodigal son comes home and his father welcomes him with a feast…",passagem:"E.g. Psalm 23, Romans 8, the Sermon on the Mount, the letter of James…"},
- sStyle:"Approach",sDur:"Study time",sAud:"For",sGo:"Create study",sRand:"Suggest a theme",
- styles:{tematico:"Topical",expositivo:"Expository (verse by verse)",indutivo:"Inductive (question-led)",narrativo:"Narrative / biographical"},durs:{20:"20 minutes",30:"30 minutes",45:"45 minutes",60:"60 minutes"},
- auds:{celula:"Small group",individual:"Personal study",ebd:"Sunday school class",jovens:"Youth",criancas:"Children",novos:"New believers"},
+ sStyle:"Approach",sDur:"Preaching time",sAud:"For",sGo:"Create study",sRand:"Suggest a theme",
+ styles:{tematico:"Topical",expositivo:"Expository (verse by verse)",indutivo:"Inductive (question-led)",narrativo:"Narrative / biographical"},durs:{5:"5 minutes",10:"10 minutes",20:"20 minutes",30:"30 minutes",45:"45 minutes",60:"60 minutes"},
+ auds:{culto:"Regular service",libertacao:"Deliverance service",familia:"Family service",adoracao:"Worship service",pentecostes:"Pentecost service",poder:"Service seeking God’s power",ceia:"Lord’s Supper service",mulheres:"Women’s service",homens:"Men’s service",milagres:"Miracles service",espirito:"Service seeking the Holy Spirit",celula:"Small group",individual:"Personal study",ebd:"Sunday school class",jovens:"Youth",criancas:"Children",novos:"New believers"},
  sugH:{tema:"Themes to study",personagem:"Bible characters",historia:"Bible stories",passagem:"Books and passages"},
  sug:{tema:["Faith in hard times","Forgiveness that sets us free","Anxiety and the peace of God","Grace that reaches us","Family after God’s heart","Hope that does not disappoint","The power of prayer","Thankful in all things","Purpose and calling","Generosity and stewardship","The fruit of the Spirit","Everyday holiness"],
   personagem:["David","Joseph","Moses","Elijah","Ruth","Esther","Daniel","Peter","Paul","Mary, mother of Jesus","Abraham","Nehemiah","Gideon","Job"],
@@ -642,12 +638,12 @@ Object.assign(I18N.en,{
  sSavedH:"My generated studies",sSavedOk:"Study saved",sCopied:"Study copied",sNoSaved:"No saved studies yet.",sIdeaSet:"Idea selected. Tap Create study."
 });
 Object.assign(I18N.es,{
- gEy:"Generador de estudios",gH:"Arma tu estudio bíblico",gP:"Escribe un tema, un personaje, una historia o un libro de la Biblia. La aplicación prepara un estudio bíblico completo, con contexto, palabras en el original, lecciones, preguntas para reflexionar y referencias cruzadas.",
+ gEy:"Generador de estudios",gH:"Arma tu estudio para predicación",gP:"Escribe un tema. La aplicación prepara un estudio bíblico completo para predicar, con contexto, palabras en el original, lecciones, preguntas para reflexionar y referencias cruzadas.",
  sModeAria:"Tipo de pedido",sMTheme:"Tema",sMChar:"Personaje",sMStory:"Historia bíblica",sMPass:"Libro o pasaje",sQAria:"Tema, personaje, historia o pasaje",
  sPh:{tema:"Ej.: fe en tiempos de crisis, perdón, ansiedad, gratitud…",personagem:"Ej.: David, Rut, José, el apóstol Pedro…",historia:"Ej.: el hijo pródigo vuelve a casa y el padre lo recibe con fiesta…",passagem:"Ej.: Salmo 23, Romanos 8, el Sermón del Monte, la carta de Santiago…"},
- sStyle:"Enfoque",sDur:"Tiempo de estudio",sAud:"Para quién",sGo:"Generar estudio",sRand:"Sugerir un tema",
- styles:{tematico:"Temático",expositivo:"Expositivo (versículo por versículo)",indutivo:"Inductivo (con preguntas)",narrativo:"Narrativo / biográfico"},durs:{20:"20 minutos",30:"30 minutos",45:"45 minutos",60:"60 minutos"},
- auds:{celula:"Célula / grupo pequeño",individual:"Estudio personal",ebd:"Escuela dominical (clase)",jovens:"Jóvenes",criancas:"Niños",novos:"Nuevos creyentes"},
+ sStyle:"Enfoque",sDur:"Tiempo de predicación",sAud:"Para quién",sGo:"Generar estudio",sRand:"Sugerir un tema",
+ styles:{tematico:"Temático",expositivo:"Expositivo (versículo por versículo)",indutivo:"Inductivo (con preguntas)",narrativo:"Narrativo / biográfico"},durs:{5:"5 minutos",10:"10 minutos",20:"20 minutos",30:"30 minutos",45:"45 minutos",60:"60 minutos"},
+ auds:{culto:"Culto normal",libertacao:"Culto de liberación",familia:"Culto de la familia",adoracao:"Culto de adoración",pentecostes:"Culto de Pentecostés",poder:"Culto de búsqueda de poder",ceia:"Culto de Santa Cena",mulheres:"Culto de mujeres",homens:"Culto de hombres",milagres:"Culto de milagros",espirito:"Culto de búsqueda del Espíritu Santo",celula:"Célula / grupo pequeño",individual:"Estudio personal",ebd:"Escuela dominical (clase)",jovens:"Jóvenes",criancas:"Niños",novos:"Nuevos creyentes"},
  sugH:{tema:"Temas para estudiar",personagem:"Personajes bíblicos",historia:"Historias bíblicas",passagem:"Libros y pasajes"},
  sug:{tema:["Fe en tiempos de crisis","Perdón que libera","La ansiedad y la paz de Dios","La gracia que nos alcanza","La familia según el corazón de Dios","Esperanza que no avergüenza","El poder de la oración","Gratitud en todo","Propósito y llamado","Generosidad y mayordomía","El fruto del Espíritu","Santidad en lo cotidiano"],
   personagem:["David","José","Moisés","Elías","Rut","Ester","Daniel","Pedro","Pablo","María, madre de Jesús","Abraham","Nehemías","Gedeón","Job"],
@@ -985,7 +981,8 @@ function renderHomePlan(){
   return '<div style="margin:14px 0"><div class="row" style="justify-content:space-between"><b>'+esc(p.t)+'</b><span class="muted small">'+pct+'%</span></div><div class="bar" style="margin:6px 0"><i style="width:'+pct+'%"></i></div>'+(n<p.days.length?'<div class="row small"><span class="muted">'+T.day+' '+(n+1)+":</span>"+groupRefs(p.days[n]).map(g=>'<button class="chip" data-read="'+g.b+"-"+g.s+'">'+esc(groupLabel(g))+"</button>").join("")+'<button class="chip" data-plan="'+p.id+'">'+T.openPlan+'</button></div>':'<p class="muted small">'+T.planDone+'</p>')+"</div>"}).join("");
 }
 function renderContinue(){
- const p=readStarted?pos:{b:1,c:1};$("#h-continue").innerHTML=readStarted?'<h3>'+T.contH+'</h3><p class="muted">'+T.contP+' <b style="color:var(--ink)">'+esc(bname(p.b)+" "+p.c)+'</b>.</p><div class="row"><button class="btn" data-read="'+p.b+"-"+p.c+'">'+T.cont+'</button>':'<h3>'+T.startH+'</h3><p class="muted">'+T.startP+' <b style="color:var(--ink)">'+esc(bname(1)+" 1")+'</b>.</p><div class="row"><button class="btn" data-read="1-1">'+T.startBtn+'</button><a class="btn ghost" href="#salvos">'+tr("favsN",{f:Object.keys(S.fav).length,n:Object.keys(S.note).length})+"</a></div>";
+ const el=$("#h-continue");el.hidden=!readStarted;if(!readStarted){el.innerHTML="";return}
+ const p=pos;el.innerHTML='<h3>'+T.contH+'</h3><p class="muted">'+T.contP+' <b style="color:var(--ink)">'+esc(bname(p.b)+" "+p.c)+'</b>.</p><div class="row"><button class="btn" data-read="'+p.b+"-"+p.c+'">'+T.cont+'</button><a class="btn ghost" href="#salvos">'+tr("favsN",{f:Object.keys(S.fav).length,n:Object.keys(S.note).length})+"</a></div>";
 }
 document.addEventListener("click",e=>{
  const r=e.target.closest("[data-read]");if(r){const [b,c]=kParts(r.dataset.read);readAt(b,c);return}
@@ -1169,6 +1166,17 @@ const STYLES = {
   narrativo: "narrative / biographical (follow the story or the character's life step by step and draw lessons)",
 };
 const AUDIENCES = {
+  culto: "a regular church service (general congregation)",
+  libertacao: "a deliverance service (freedom in Christ from sin, bondage and spiritual oppression, biblically grounded)",
+  familia: "a family service (marriage, parents and children, life at home)",
+  adoracao: "a worship service (the greatness of God and a life of worship)",
+  pentecostes: "a Pentecost service (the coming and work of the Holy Spirit, as in Acts 2)",
+  poder: "a service seeking the power of God (prayer, consecration and spiritual power for witness and service)",
+  ceia: "a Lord's Supper / Communion service (the cross, remembrance, self-examination and communion)",
+  mulheres: "a women's service",
+  homens: "a men's service",
+  milagres: "a miracles service (faith in God's power to heal and do wonders, biblically grounded, without promising specific results)",
+  espirito: "a service seeking the Holy Spirit (being filled with the Spirit, the gifts and the fruit of the Spirit)",
   celula: "a small group / home group (conversational, with discussion)",
   individual: "personal study (one person studying alone, devotional and reflective)",
   ebd: "a Sunday school or Bible school class (teaching, more content and structure)",
@@ -1240,10 +1248,12 @@ function buildPrompt({ q, mode, style, dur, aud, lang }) {
     "Do not quote the verse text itself: the app shows it from its own Bible translation. Refer to passages by their content.",
     "Illustrations must be clearly presented as illustrations (everyday situations or well-known history), not invented testimonies of real named people.",
   ].join("\n");
-  const n = dur >= 60 ? "4" : dur >= 45 ? "3 to 4" : "3";
+  const n = dur >= 60 ? "4" : dur >= 45 ? "3 to 4" : dur >= 20 ? "3" : dur >= 10 ? "2" : "1";
+  const short = dur && dur <= 10;
   const user = [
     `Prepare a complete, in-depth Bible study based on ${MODES[mode] || MODES.tema}: "${q}".`,
-    `Approach: ${STYLES[style] || STYLES.tematico}. Study time: about ${dur || 45} minutes. For: ${AUDIENCES[aud] || AUDIENCES.celula}.`,
+    `Approach: ${STYLES[style] || STYLES.tematico}. It will be preached / taught in about ${dur || 45} minutes. Occasion and audience: ${AUDIENCES[aud] || AUDIENCES.culto}.`,
+    ...(short ? ["This is a short message: keep every field brief (introduction, context, explanations and conclusion in a few sentences each), with 1 to 2 key words, 2 to 3 cross references and 1 to 2 questions per lesson."] : []),
     "Fill the JSON fields as follows:",
     "- titulo: a clear, inviting study title.",
     "- texto_base: the main passage to read at the start of the study (a range of verses).",
@@ -1268,17 +1278,16 @@ function getSample(){if(!window.claude||!claude.use)return Promise.resolve(null)
 function fillSelect(id,obj,def){$(id).innerHTML=Object.keys(obj).map(k=>'<option value="'+k+'"'+(k===def?" selected":"")+">"+esc(obj[k])+"</option>").join("")}
 function setMode(m){SM.mode=m;document.querySelectorAll("#s-modes [data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===m));$("#s-q").placeholder=T.sPh[m];const st=$("#s-style");if(st.value==="tematico"){if(m==="historia"||m==="personagem")st.value="narrativo";else if(m==="passagem")st.value="expositivo"}}
 function renderSugs(){
- $("#s-sugs").innerHTML=["tema","personagem","historia","passagem"].map(g=>"<h3>"+esc(T.sugH[g])+'</h3><div class="chips">'+T.sug[g].map(x=>'<button class="chip" data-g="'+g+'" data-s="'+esc(x)+'">'+esc(x)+"</button>").join("")+"</div>").join("");
+ $("#s-sugs").innerHTML=["tema"].map(g=>"<h3>"+esc(T.sugH[g])+'</h3><div class="chips">'+T.sug[g].map(x=>'<button class="chip" data-g="'+g+'" data-s="'+esc(x)+'">'+esc(x)+"</button>").join("")+"</div>").join("");
 }
 function initGen(){
- fillSelect("#s-style",T.styles,"tematico");fillSelect("#s-dur",T.durs,"45");fillSelect("#s-aud",T.auds,"celula");
+ fillSelect("#s-style",T.styles,"tematico");fillSelect("#s-dur",T.durs,"45");fillSelect("#s-aud",T.auds,"culto");
  const pref=LS.get("gst_opts",null);if(pref){for(const k of ["style","dur","aud"])if(pref[k]&&$("#s-"+k).querySelector('option[value="'+pref[k]+'"]'))$("#s-"+k).value=pref[k]}
  setMode("tema");renderSugs();renderGenList();
  if(window.claude&&claude.use)getSample();
 }
 $("#s-modes").onclick=e=>{const b=e.target.closest("[data-mode]");if(b)setMode(b.dataset.mode)};
 $("#s-sugs").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;setMode(b.dataset.g);$("#s-q").value=b.dataset.s;$("#s-q").focus()};
-$("#s-rand").onclick=()=>{const gs=["tema","personagem","historia","passagem"],g=gs[Math.floor(Math.random()*gs.length)],l=T.sug[g];setMode(g);$("#s-q").value=l[Math.floor(Math.random()*l.length)];$("#s-q").focus()};
 $("#s-go").onclick=()=>generateStudy();
 $("#s-q").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey))generateStudy()});
 
