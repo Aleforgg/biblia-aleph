@@ -18,6 +18,17 @@ const STYLES = {
   narrativo: "narrative / biographical (follow the story or the character's life step by step and draw lessons)",
 };
 const AUDIENCES = {
+  culto: "a regular church service (general congregation)",
+  libertacao: "a deliverance service (freedom in Christ from sin, bondage and spiritual oppression, biblically grounded)",
+  familia: "a family service (marriage, parents and children, life at home)",
+  adoracao: "a worship service (the greatness of God and a life of worship)",
+  pentecostes: "a Pentecost service (the coming and work of the Holy Spirit, as in Acts 2)",
+  poder: "a service seeking the power of God (prayer, consecration and spiritual power for witness and service)",
+  ceia: "a Lord's Supper / Communion service (the cross, remembrance, self-examination and communion)",
+  mulheres: "a women's service",
+  homens: "a men's service",
+  milagres: "a miracles service (faith in God's power to heal and do wonders, biblically grounded, without promising specific results)",
+  espirito: "a service seeking the Holy Spirit (being filled with the Spirit, the gifts and the fruit of the Spirit)",
   celula: "a small group / home group (conversational, with discussion)",
   individual: "personal study (one person studying alone, devotional and reflective)",
   ebd: "a Sunday school or Bible school class (teaching, more content and structure)",
@@ -89,10 +100,12 @@ export function buildPrompt({ q, mode, style, dur, aud, lang }) {
     "Do not quote the verse text itself: the app shows it from its own Bible translation. Refer to passages by their content.",
     "Illustrations must be clearly presented as illustrations (everyday situations or well-known history), not invented testimonies of real named people.",
   ].join("\n");
-  const n = dur >= 60 ? "4" : dur >= 45 ? "3 to 4" : "3";
+  const n = dur >= 60 ? "4" : dur >= 45 ? "3 to 4" : dur >= 20 ? "3" : dur >= 10 ? "2" : "1";
+  const short = dur && dur <= 10;
   const user = [
     `Prepare a complete, in-depth Bible study based on ${MODES[mode] || MODES.tema}: "${q}".`,
-    `Approach: ${STYLES[style] || STYLES.tematico}. Study time: about ${dur || 45} minutes. For: ${AUDIENCES[aud] || AUDIENCES.celula}.`,
+    `Approach: ${STYLES[style] || STYLES.tematico}. It will be preached / taught in about ${dur || 45} minutes. Occasion and audience: ${AUDIENCES[aud] || AUDIENCES.culto}.`,
+    ...(short ? ["This is a short message: keep every field brief (introduction, context, explanations and conclusion in a few sentences each), with 1 to 2 key words, 2 to 3 cross references and 1 to 2 questions per lesson."] : []),
     "Fill the JSON fields as follows:",
     "- titulo: a clear, inviting study title.",
     "- texto_base: the main passage to read at the start of the study (a range of verses).",
@@ -170,7 +183,7 @@ export default async function handler(req, res) {
     q,
     mode: clean(body.mode, 20),
     style: clean(body.style, 20),
-    dur: Math.min(60, Math.max(10, parseInt(body.dur, 10) || 45)),
+    dur: Math.min(60, Math.max(5, parseInt(body.dur, 10) || 45)),
     aud: clean(body.aud, 20),
     lang: clean(body.lang, 5),
   };
